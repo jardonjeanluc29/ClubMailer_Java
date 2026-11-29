@@ -17,6 +17,11 @@ Ce fichier ne contient que des repères minimaux : un filet de sécurité utile 
 - Stack : Java LTS récent, Spring Boot (Web, Validation, Data JPA, Security, Batch, Mail, Actuator), Maven Wrapper, PostgreSQL + Flyway, Apache Commons CSV, JUnit 5 + AssertJ + Mockito + Testcontainers, Angular (dossier `frontend/`), Docker Compose (PostgreSQL, Mailpit), GitHub Actions + GitLab CI. Versions : toujours vérifiées au moment du module, jamais de mémoire.
 - IDE : IntelliJ IDEA. Terminal : **PowerShell** (Windows, clavier AZERTY/FR). Les commandes Maven passent par le wrapper : `.\mvnw.cmd verify`.
 - Un module n'est fini que si `.\mvnw.cmd verify` est vert en local ET si les deux pipelines (GitHub Actions et GitLab CI) sont verts (à partir du Module 6).
+- **Identité de travail (nom d'auteur, adresse, comptes publics) : jamais recopiée dans un fichier suivi par Git.** Où la trouver, sans la demander à Jean-Luc :
+  1. Nom et adresse des commits : `git config --local user.name` et `git config --local user.email` dans ce dépôt (réglés le 28 et le 29/11/2026). Ce sont les valeurs de travail ; ne pas les changer, ne pas utiliser `--global`.
+  2. Comptes GitHub / GitLab de travail : l'URL du remote `cicd` (`git remote -v`). Le remote `origin` est le dépôt **privé** de l'ancien compte (même modèle que ClubMailer C#) : rien de public n'y va, et son adresse n'est jamais recopiée dans un fichier suivi.
+  3. Détail complet (adresse de travail, ancien compte réservé aux dépôts privés) : section « Repères techniques » du skill `tuteur-java-clubmailer`, rattaché au compte Claude de Jean-Luc et non publié.
+  Ne demander confirmation que si ces sources se contredisent ou sont vides.
 - Projets jumeaux (sessions toujours séparées, lecture seule depuis ce projet) : ClubMailer C# (`%USERPROFILE%\ClubMailer`, skill `tuteur-csharp-clubmailer`) et le clone Python (skill `tuteur-python-clubmailer`).
 
 ## Sécurité des envois (règle absolue, même sans le skill)
