@@ -42,9 +42,11 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 - **29/11/2026 — Reprise (« reprends »).** Code relu. `.\mvnw.cmd -q clean verify` code 0 (lancé par Claude, aucun test). `participant/ResultatEmail.java` présent : classe vide, pas encore une énumération. `envoi/ModeleConfirmation.java` : restent `final` sur la classe et la virgule après l'email. Historique Git différent de ce qui était noté : deux commits (`e175c10`, `0d0f06d`), auteur et adresse de travail corrects ; aucune référence distante locale. Les trois fichiers Java du Module 1 ne sont pas encore commités (prévu à l'étape 7). Vérification RGPD sans résultat (fichiers et historique local). Temurin 25.0.5.1, `JAVA_HOME` d'accord, aucune variable `CLUBMAILER_*` ni `SPRING_*`. **Prochain : étape 4, faire de `ResultatEmail` une énumération, puis `switch` en expression.**
 
+- **29/11/2026 — Module 1 terminé, puis pause.** `.\mvnw.cmd -q clean verify` code 0 (aucun test avant le Module 3). `ResultatEnvoi.java` commité par Jean-Luc (`a970c66`, présent sur les références locales `origin/main` et `cicd/main`). Dernier commit (`AVANCEMENT.md` seul) fait par Claude à la demande de Jean-Luc ; **non poussé** (le `git push` reste à Jean-Luc). Part du code écrite par Claude : 18 lignes sur 62. À revoir : `map` et `toList()`, casse des noms de méthodes, `Optional` en type de retour et pas en composant, `||` dans un filtre. Améliorations facultatives : `"non renseigné"` dans `ModeleConfirmation.corps`, `INVALIDE` → `FORMAT_INVALIDE` (à faire au plus tard au Module 2). **Prochain : ouverture du Module 2 (modéliser un participant).**
+
 ## Plan en cours
 
-**Module 1 — Java moderne (17 → 25)** (ouvert le 29/11/2026, mode « guide »)
+**Module 1 — Java moderne (17 → 25)** (ouvert et terminé le 29/11/2026, mode « guide »)
 
 - **Objectif final** : écrire et expliquer les nouveautés de Java sur de petits types du domaine, avec `.\mvnw.cmd verify` vert.
 - ✅ Étape 1 : `var` et `List.of` dans JShell (aucun fichier, validée le 29/11/2026 sur les réponses de Jean-Luc)
@@ -53,7 +55,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - ✅ Étape 4 : énumération `ResultatEmail` et `switch` en expression (écrite par Jean-Luc, relue et compilée le 29/11/2026 ; conseillé : renommer `INVALIDE` en `FORMAT_INVALIDE` ; essai du cas manquant non rapporté)
 - ✅ Étape 5 : `Optional` (`Participant.emailRenseigne()`, utilisé par `ModeleConfirmation.corps` ; relue, `clean verify` code 0 le 29/11/2026 ; comportement avec un email blanc vérifié par Claude dans JShell)
 - ✅ Étape 6 : interface `sealed` et *pattern matching* (6.1 `envoi/ResultatEnvoi.java` ✅ écrit par Jean-Luc, compilé le 29/11/2026 ; conseillé : composants `destinataire`, `motif`, `erreur`, sans `public` ni `;` superflus — 6.2 `switch` avec motifs ✅ méthode nommée `resultat`, compilée le 29/11/2026, `Ignore` et `Echec` portent aussi le destinataire (ajout de Jean-Luc) ; restent : `resume`, noms des composants, import `Participant` inutile — 6.3 vérification : Jean-Luc a écrit « suite », résultats non rapportés ; `clean verify` code 0 le 29/11/2026) ✅
-- ▶️ **on est ici** — Étape 7 : 7.1 `toList()` dans JShell (résultat non rapporté, à reprendre à la question de fin de module), 7.2 aperçu des *virtual threads* ✅ (29/11/2026, affichages donnés par Jean-Luc), 7.3 retouches et vérification ✅ (`clean verify` code 0 le 29/11/2026 ; variables des motifs gardées avec le préfixe `p`), 7.4 question de fin de module ✅ (29/11/2026 ; à revoir : `map` transforme chaque élément, `toList()` crée la liste ; casse des noms de méthodes), 7.5 commit ▶️, 7.5 commit ⬜
+- ✅ Étape 7 : 7.1 `toList()` dans JShell (résultat non rapporté, à reprendre à la question de fin de module), 7.2 aperçu des *virtual threads* ✅ (29/11/2026, affichages donnés par Jean-Luc), 7.3 retouches et vérification ✅ (`clean verify` code 0 le 29/11/2026 ; variables des motifs gardées avec le préfixe `p`), 7.4 question de fin de module ✅ (29/11/2026 ; à revoir : `map` transforme chaque élément, `toList()` crée la liste ; casse des noms de méthodes), 7.5 commit ✅, 7.5 commit ⬜
 
 **Module 0 — Installation et premier projet Spring Boot** (terminé le 29/11/2026)
 
@@ -73,6 +75,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - `src/main/java/fr/jardon/clubmailer/ClubMailerApplication.java` : classe de démarrage Spring Boot, paquetage `fr.jardon.clubmailer`.
 - `.idea/misc.xml` : réglages IntelliJ du projet (JDK `temurin-25`, niveau de langage 25).
 - `AVANCEMENT.md` et `CLAUDE.md` : mémoire du projet et repères pour Claude Code.
+- `src/main/java/fr/jardon/clubmailer/envoi/ResultatEnvoi.java` : les trois issues d'un envoi (interface `sealed`) et méthode `resume`.
 - `.gitignore` : liste de ce que Git ne doit pas suivre (règles RGPD présentes).
 
 ## Part du code écrite par Claude (suivi ouvert le 27/11/2026)
@@ -100,7 +103,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 ## Historique des modules
 
 - [x] Module 0 — Installation et premier projet Spring Boot (29/11/2026)
-- [ ] Module 1 — Java moderne (17 → 25) pour quelqu'un qui connaît Java 8
+- [x] Module 1 — Java moderne (17 → 25) pour quelqu'un qui connaît Java 8 (29/11/2026)
 - [ ] Module 2 — Modéliser un participant (record, Bean Validation)
 - [ ] Module 3 — Lire le vrai export CSV, avec les tests dès le départ
 - [ ] Module 4 — Collections et Streams
