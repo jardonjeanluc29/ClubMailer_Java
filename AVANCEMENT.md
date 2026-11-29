@@ -38,17 +38,21 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 - **29/11/2026 — Module 1 ouvert** (carte des notions, comparaisons, plan présentés). Aucun code écrit. **Prochain : étape 1 (`var` et `List.of` dans JShell).**
 
+- **29/11/2026 — Étape 1 du Module 1 validée** (à revoir : une déclaration refusée ne crée aucune variable). **Prochain : étape 2, Jean-Luc écrit `participant/Participant.java`.**
+
+- **29/11/2026 — Reprise (« reprends »).** Code relu. `.\mvnw.cmd -q clean verify` code 0 (lancé par Claude, aucun test). `participant/ResultatEmail.java` présent : classe vide, pas encore une énumération. `envoi/ModeleConfirmation.java` : restent `final` sur la classe et la virgule après l'email. Historique Git différent de ce qui était noté : deux commits (`e175c10`, `0d0f06d`), auteur et adresse de travail corrects ; aucune référence distante locale. Les trois fichiers Java du Module 1 ne sont pas encore commités (prévu à l'étape 7). Vérification RGPD sans résultat (fichiers et historique local). Temurin 25.0.5.1, `JAVA_HOME` d'accord, aucune variable `CLUBMAILER_*` ni `SPRING_*`. **Prochain : étape 4, faire de `ResultatEmail` une énumération, puis `switch` en expression.**
+
 ## Plan en cours
 
 **Module 1 — Java moderne (17 → 25)** (ouvert le 29/11/2026, mode « guide »)
 
 - **Objectif final** : écrire et expliquer les nouveautés de Java sur de petits types du domaine, avec `.\mvnw.cmd verify` vert.
-- ▶️ **on est ici** — Étape 1 : `var` et `List.of` dans JShell (aucun fichier)
-- ⬜ Étape 2 : `record Participant`
-- ⬜ Étape 3 : *text block*
-- ⬜ Étape 4 : énumération `ResultatEmail` et `switch` en expression
-- ⬜ Étape 5 : `Optional`
-- ⬜ Étape 6 : interface `sealed` et *pattern matching*
+- ✅ Étape 1 : `var` et `List.of` dans JShell (aucun fichier, validée le 29/11/2026 sur les réponses de Jean-Luc)
+- ✅ Étape 2 : `record Participant` (écrit par Jean-Luc, relu et compilé le 29/11/2026 ; `;` superflu retiré ensuite)
+- ✅ Étape 3 : *text block* (`envoi/ModeleConfirmation.java` écrit par Jean-Luc, compilé le 29/11/2026 ; restent : `final` sur la classe, virgule après l’email ; à revoir : position du `"""` final)
+- ✅ Étape 4 : énumération `ResultatEmail` et `switch` en expression (écrite par Jean-Luc, relue et compilée le 29/11/2026 ; conseillé : renommer `INVALIDE` en `FORMAT_INVALIDE` ; essai du cas manquant non rapporté)
+- ✅ Étape 5 : `Optional` (`Participant.emailRenseigne()`, utilisé par `ModeleConfirmation.corps` ; relue, `clean verify` code 0 le 29/11/2026 ; comportement avec un email blanc vérifié par Claude dans JShell)
+- ▶️ **on est ici** — Étape 6 : interface `sealed` et *pattern matching* (6.1 `envoi/ResultatEnvoi.java` à créer ▶️, 6.2 `switch` avec motifs ⬜, 6.3 vérification ⬜)
 - ⬜ Étape 7 : `toList()`, aperçu des *virtual threads*, vérification, question de fin de module, commit
 
 **Module 0 — Installation et premier projet Spring Boot** (terminé le 29/11/2026)
@@ -63,11 +67,13 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 ## Fichiers clés du module en cours
 
 - `pom.xml` : description du projet pour Maven (identité, version de Java).
-- `src/main/java/fr/jardon/clubmailer/participant/` (à créer à l'étape 2) : types du domaine du Module 1.
+- `src/main/java/fr/jardon/clubmailer/participant/Participant.java` : `record` d'un participant (nom, prénom, email) et méthode `nomComplet()`.
+- `src/main/java/fr/jardon/clubmailer/participant/ResultatEmail.java` : énumération du résultat de vérification d'un email, avec `libelle()`.
+- `src/main/java/fr/jardon/clubmailer/envoi/ModeleConfirmation.java` : texte du mail de confirmation (*text block*).
 - `src/main/java/fr/jardon/clubmailer/ClubMailerApplication.java` : classe de démarrage Spring Boot, paquetage `fr.jardon.clubmailer`.
 - `.idea/misc.xml` : réglages IntelliJ du projet (JDK `temurin-25`, niveau de langage 25).
 - `AVANCEMENT.md` et `CLAUDE.md` : mémoire du projet et repères pour Claude Code.
-- `.gitignore` : liste de ce que Git ne doit pas suivre (règles RGPD à ajouter).
+- `.gitignore` : liste de ce que Git ne doit pas suivre (règles RGPD présentes).
 
 ## Part du code écrite par Claude (suivi ouvert le 27/11/2026)
 
@@ -77,10 +83,18 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - **Mesure** (28/11/2026, reprise après correction de l'`artifactId`) : `Main.java` seul, 9 lignes non vides hors commentaires, générées par IntelliJ ; lignes écrites par Claude : 0.
 - **Mesure** (28/11/2026, après 2.3d) : seul fichier `.java` : `ClubMailerApplication.java`, 9 lignes non vides hors commentaires, écrites par Jean-Luc (squelette à trous) ; `Main.java` supprimé ; lignes écrites par Claude : 0.
 - **Mesure** (28/11/2026, après le premier commit) : `ClubMailerApplication.java` seul, 9 lignes non vides hors commentaires, écrites par Jean-Luc ; lignes écrites par Claude : 0.
+- **Mesure** (29/11/2026, reprise pendant le Module 1) : 32 lignes (`ClubMailerApplication.java` 9, `ModeleConfirmation.java` 14, `Participant.java` 6, `ResultatEmail.java` 3, ce dernier encore vide : auteur non constaté) ; lignes écrites par Claude : 0.
+- **29/11/2026, étape 4** : `ResultatEmail.java` complété par Jean-Luc à partir d'un squelette à trous ; lignes écrites par Claude : 0.
 - **Journal des lignes écrites par Claude** :
 
 | Date | Fichier → élément | Lignes | Mode | Encore présentes ? |
 |------|-------------------|--------|------|--------------------|
+| 29/11/2026 | `ResultatEmail.java` → énumération entière (rétablie après écrasement, recopiée du code donné) | 13 | corrige | oui |
+| 29/11/2026 | `Participant.java` → filtre de `emailRenseigne()` | 1 | corrige | oui (appliquée après un essai de Jean-Luc, relue à la fin de l'étape 5) |
+| 29/11/2026 | `ModeleConfirmation.java` → déclaration de classe, ligne de l'email, appel `formatted` | 4 | corrige | oui |
+
+- **Mesure** (29/11/2026, étape 5) : 49 lignes (`ClubMailerApplication.java` 9, `ModeleConfirmation.java` 17, `Participant.java` 10, `ResultatEmail.java` 13) ; écrites par Claude et présentes : 17 (environ 35 %).
+- **Mesure** (29/11/2026, fin de l'étape 5) : 49 lignes ; écrites par Claude et présentes : 18 (environ 37 %).
 
 ## Historique des modules
 
@@ -124,6 +138,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - Confirmer les noms des dépôts publics (Module 6).
 - Régler `git config user.email` sur l'adresse de travail dans le dépôt du projet (sans `--global`) avant le premier commit. ✅ Vérifié le 28/11/2026.
 - **29/11/2026 — Nom d'auteur Git** : `git config --local user.name` réglé sur le nom de travail (décision de Jean-Luc ; remplace un pseudo). Le premier commit `30307cf` porte encore l'ancien nom d'auteur : à corriger avant le premier push si Jean-Luc le veut (`git commit --amend --reset-author --no-edit`). `CLAUDE.md` dit maintenant où lire l'identité de travail sans la recopier.
+- **29/11/2026 — Nom d'auteur du premier commit** ✅ réglé : l'historique local ne contient plus `30307cf` ; `e175c10` et `0d0f06d` portent le nom et l'adresse de travail. La ligne précédente sur `30307cf` est close.
 - **29/11/2026 — Remotes vérifiés** : `origin` = le dépôt privé (même modèle que ClubMailer C#), `cicd` = les deux dépôts publics de travail. Rien n'a encore été poussé (aucune référence distante).
 - **Avant tout `git push`** (Jean-Luc s'en occupe) : vérifier avec `git remote -v` que les adresses de `cicd` utilisent les alias SSH de travail et désignent les bons comptes et dépôts (convention : section « Repères techniques » du skill). Vérifier que le dépôt de `origin` est privé.
 - Ne pas copier `SKILL-tuteur-java-clubmailer.md` (profil et adresses personnelles) dans le dossier du projet : seulement `CLAUDE.md`, `AVANCEMENT.md` et `.gitignore`. ✅ Fait le 28/11/2026 : déplacé dans `%USERPROFILE%\IdeaProjects\ClubMailer-Java-kit\`.
