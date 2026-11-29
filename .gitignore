@@ -1,0 +1,59 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Données personnelles ###
+# Ignorer tous les fichiers .csv
+*.csv
+# Autoriser les faux CSV de test du dossier src/test/resources/fixtures/.
+!src/test/resources/fixtures/*.csv
+
+### Journaux ###
+logs/
+*.log
+
+### Base de données locale ###
+*.db
+*.mv.db
+
+### Secrets ###
+# Les fichiers .env, application-local.yml, et ceux dont le nom commence
+# par application-secret et finit par .yml. Forme : 3 motifs, dont 1 avec * au milieu.
+*.env
+application-secret*.yml
+application-local.yml
+# Ls fichiers de clés finissant
+*.pem
+*.key

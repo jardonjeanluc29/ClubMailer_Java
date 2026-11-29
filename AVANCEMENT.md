@@ -1,0 +1,104 @@
+# Avancement — ClubMailer Java (Spring Boot)
+
+Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java-clubmailer` + `CLAUDE.md`). C'est la **mémoire courte du projet** : où on en est concrètement, pour reprendre sans perdre de temps après avoir relancé l'IDE ou une session Claude Code.
+
+**Règle pour Claude Code : lire ce fichier en tout début de session. Le mettre à jour (section « Dernier état ») avant la fin d'une session de travail, ou dès que Jean-Luc le demande (« mets à jour l'avancement »).**
+
+⚠️ Ce fichier est suivi par Git et partira sur des dépôts publics : **jamais de données personnelles ni de secret** (ni nom, ni email, ni téléphone tirés du vrai export ; seulement des types et des nombres, ou des valeurs inventées en `@example.com`).
+
+## Dernier état (à mettre à jour à chaque session)
+
+- **27/11/2026 — Projet pas encore créé.** Skill `tuteur-java-clubmailer`, `CLAUDE.md`, ce fichier et un modèle de `.gitignore` préparés. **Prochain : ouverture du Module 0** (vérifier le JDK et IntelliJ, créer le projet avec Spring Initializr, déposer `CLAUDE.md`, `AVANCEMENT.md` et `.gitignore` à la racine, premier commit après vérification RGPD).
+
+- **28/11/2026 — Reprise : toujours pas de projet.** Le dossier `clubmailer-java` n'existe pas ; seul le dossier de préparation `ClubMailer-Java-kit` est là (pas un dépôt Git). Constaté sur le poste : JDK 25.0.2 (`java`, `javac`, `JAVA_HOME` d'accord) et Git 2.52.0 présents. Distribution du JDK et édition d'IntelliJ : à vérifier au Module 0. **Prochain : ouverture du Module 0.**
+
+- **28/11/2026 — Reprise après relance d'IntelliJ.** Résultat donné par Jean-Luc : Temurin `jdk-25.0.5.10002-hotspot` (attendu). `JAVA_HOME` machine d'accord. Dans le terminal de la session Claude Code (lancée depuis IntelliJ, projet kit), `JAVA_HOME` et `java` pointent encore sur Oracle 25.0.2 ; cause probable (non vérifiée) : JDK du projet ouvert, car le seul JDK déclaré dans IntelliJ (« 25 ») est l'Oracle. À l'étape 2.2 : choisir Temurin comme JDK du nouveau projet. Dossier `clubmailer-java` pas encore créé.
+
+- **28/11/2026 — Reprise (« reprends ») : projet Maven vide créé** dans `%USERPROFILE%\IdeaProjects\clubmail-java` (`pom.xml` `fr.jardon:clubmail-java`, Java 25 ; classe d'exemple `src/main/java/fr/jardon/Main.java` ; JDK du projet `temurin-25`). Dans le terminal, `java` et `JAVA_HOME` pointent maintenant sur Temurin 25.0.5.1. Écarts : nom `clubmail-java` au lieu de `clubmailer-java` (à trancher) ; `.gitignore` = modèle IntelliJ sans les règles RGPD ; `SKILL-tuteur-java-clubmailer.md` présent à la racine (à sortir avant tout Git) ; dossier `ClubMailer-Java-kit` absent de `IdeaProjects`. Pas de dépôt Git. Non lancé : compilation. **Prochain : trancher le nom, puis étape 2.3.**
+
+- **28/11/2026 — Reprise (« reprends ») : dossier renommé en `clubmailer-java`**, nom conforme à la décision. Restent à l'ancien nom `clubmail-java` : `artifactId` dans `pom.xml` et module dans `.idea/compiler.xml` ; `.idea/clubmailer-java.iml` (créé à 09:37) ne déclare aucun dossier source Maven précis (à revoir après rechargement Maven dans IntelliJ). Vérifié dans le terminal : Temurin 25.0.5.1, `JAVA_HOME` d'accord ; `mvn` absent du `Path`. Dossiers `.mvn/`, `src/main/resources/`, `src/test/java/` vides. Pas de dépôt Git ; aucun `.csv`, journal ni fichier de secrets dans le projet ; pas de `.claude/settings.json`. Non lancé : compilation. **Prochain : `artifactId`, puis étape 2.3.**
+
+- **28/11/2026 — Reprise (« reprends ») : `artifactId` corrigé** (`clubmailer-java` dans `pom.xml`, relu). Le `pom.xml` ne contient pas encore Spring Boot. `.idea/compiler.xml` déclare toujours le module `clubmail-java` et `.idea/clubmailer-java.iml` ne nomme aucun dossier source (cause probable, non vérifiée : Maven pas rechargé dans IntelliJ). Vérifié : Temurin 25.0.5.1, `JAVA_HOME` d'accord, `mvn` absent du `Path`, aucune variable `CLUBMAILER_*` ni `SPRING_*`, pas de dépôt Git, aucun `.csv`, journal ni fichier de secrets. `SKILL-tuteur-java-clubmailer.md` toujours à la racine. Non lancé : compilation. **Prochain : étape 2.3, ajouter Spring Boot au `pom.xml`.**
+
+- **28/11/2026 — Vérification complète (session Claude web, dossier relu sur le disque).** `SKILL-tuteur-java-clubmailer.md` **sorti du projet** : déplacé dans `%USERPROFILE%\IdeaProjects\ClubMailer-Java-kit\` (ancienne version du 27/11, contient le profil et les adresses : ne jamais le remettre dans le projet ; la version à jour du skill est celle du compte Claude). `.idea/compiler.xml` déclare désormais le module `clubmailer-java` (corrigé par IntelliJ à 08:42) : écart précédent levé. `.idea/clubmailer-java.iml` sans dossier source : normal, car `.idea/misc.xml` active `ExternalStorageConfigurationManager` (IntelliJ range la description du module Maven hors de `.idea/`) ; à confirmer en voyant `src/main/java` en bleu dans IntelliJ. JDK du projet : `temurin-25` (`.idea/misc.xml`). `pom.xml` relu : `fr.jardon:clubmailer-java:1.0-SNAPSHOT`, Java 25, pas encore Spring Boot. Spring Boot 4.2.0 sorti le 19/11/2026 (source secondaire endoflife.ai) : version à confirmer sur Maven Central au moment d'écrire le `pom.xml`. À traiter à l'étape 2.5 : ajouter au `.gitignore` les règles RGPD et `.idea/workspace.xml` (réglages personnels d'IntelliJ). Toujours pas de dépôt Git, aucun `.csv`, journal ni secret. Non lancé : compilation. **Prochain : étape 2.3 en mode « guide », Spring Boot dans le `pom.xml`, écrit par Jean-Luc.**
+
+- **28/11/2026 — Reprise (« reprends guide »).** Fichiers relus : `pom.xml` (pas encore Spring Boot), `Main.java`, `.gitignore` (inchangé, sans règles RGPD), `.idea/compiler.xml`, `.idea/misc.xml`. Vérifié : Temurin 25.0.5.1, `JAVA_HOME` d'accord, `mvn` absent du `Path`, aucune variable `CLUBMAILER_*` ni `SPRING_*`, pas de dépôt Git, aucun `.csv`, journal ni fichier de secrets. Aucun écart avec l'avancement. Spring Boot 4.2.0 confirmé sur Maven Central (`<release>` de `spring-boot-starter-parent`). Étape 2.3 découpée : 2.3a parent et `java.version` (▶️), 2.3b dépendances, 2.3c plugin Spring Boot, 2.3d classe de démarrage, 2.3e `application.yml`. **Prochain : Jean-Luc écrit 2.3a dans `pom.xml`.**
+
+- **28/11/2026 — Fin de l'étape 2.** Projet Spring Boot 4.2.0 écrit par Jean-Luc (`pom.xml`, `ClubMailerApplication.java`, `application.yml`, `.gitignore`), Maven Wrapper généré. Vérifié : `.\mvnw.cmd -q compile` code 0. Pas encore de tests, application jamais lancée, pas de dépôt Git. **Prochain : étape 3 (lire la structure du projet).**
+
+- **28/11/2026 — Fin de l'étape 3.** Structure, `pom.xml` et classe de démarrage relus et expliqués. À revoir à l'occasion : les trois actions de `@SpringBootApplication`, rôle du parent (versions) contre rôle d'un *starter* (code). Prévision de Jean-Luc à vérifier à l'étape 4 : l'application lancée s'arrête seule avec le code 0. **Prochain : étape 4 (compiler, tester, lancer).**
+
+- **28/11/2026 — Fin de l'étape 4.** `clean compile`, `clean verify` et `spring-boot:run` réussis ; aucun test écrit (premiers tests au Module 3) ; l'application démarre et s'arrête seule (pas de serveur web). Part du code `.java` écrite par Claude : 0. **Prochain : étape 5 (Git : adresse de travail, vérification RGPD, premier commit).**
+
+## Plan en cours
+
+**Module 0 — Installation et premier projet Spring Boot** (ouvert le 28/11/2026)
+
+- **Objectif final** : un projet Spring Boot qui compile et démarre, avec un premier commit sans donnée sensible.
+- ✅ Étape 1 (guide) — vérifier le JDK et IntelliJ IDEA (JDK 25.0.2 Oracle constaté, remplacé par Temurin 25.0.5.1 à l'étape 2.1 ; IntelliJ IDEA build IU-263.7307.353, édition Ultimate)
+- ✅ Étape 2 (guide, terminée le 28/11/2026, `.\mvnw.cmd -q compile` code 0) — créer le projet à la main : 2.1 installer Temurin 25 et régler `JAVA_HOME` (✅ 25.0.5.1 vérifié sur le disque, `JAVA_HOME` et `Path` réglés par l'installateur) ; 2.2 projet Maven vide dans IntelliJ (✅ fichiers relus le 28/11/2026, compilation pas encore vérifiée ; dossier renommé `clubmailer-java`) ; 2.3 `artifactId` (✅ corrigé), puis Spring Boot : 2.3a parent 4.2.0 et `java.version` dans le `pom.xml` (relu sur le disque le 28/11/2026, compilation pas encore vérifiée), 2.3b dépendances `spring-boot-starter` et `spring-boot-starter-test` (relues sur le disque le 28/11/2026 ; JUnit Jupiter 6.1.3 vu dans IntelliJ, version gérée par Spring Boot : on la suit, même si la feuille de route dit « JUnit 5 »), 2.3c plugin Spring Boot (relu sur le disque le 28/11/2026 ; différence dépendance / plugin reprise avec Jean-Luc), 2.3d classe de démarrage `ClubMailerApplication` (écrite par Jean-Luc, relue le 28/11/2026, `.class` présent dans `target/`, `Main.java` supprimé, application pas encore lancée ; balayage des composants reformulé correctement par Jean-Luc), 2.3e `application.yml` (écrit par Jean-Luc, relu le 28/11/2026, copié dans `target/classes/`), 2.5 `.gitignore` (✅ règles RGPD écrites par Jean-Luc et relues ; test `git check-ignore` à faire à l'étape 5). 2.4 Maven Wrapper (✅ 28/11/2026 : `mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties`, type `only-script`, `.\mvnw.cmd -v` affiche Maven 3.9.16 et Temurin 25.0.5.1 ; Maven 3.9.16 fourni avec IntelliJ : `C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\plugins\maven-plugin\lib\maven3\bin\mvn.cmd`, vérifié ; le nom du dossier dit 2025.3.2 mais `build.txt` dit IU-263.7307.353) ; 2.5 placer `CLAUDE.md`, `AVANCEMENT.md` (✅ présents à la racine), compléter le `.gitignore` (règles RGPD)
+- ✅ (3.1 arborescence, 3.2 `pom.xml`, 3.3 classe de démarrage, expliqués par Jean-Luc le 28/11/2026) — Étape 3 (guide) — lire la structure du projet, le `pom.xml` et la classe de démarrage
+- ✅ (4.1 compiler ✅ `clean compile` lancé par Jean-Luc, phases expliquées le 28/11/2026, 4.2 tester et emballer ✅ `clean verify` lancé par Jean-Luc, jar de 9 221 922 octets et `.jar.original` de 2 679 octets vérifiés le 28/11/2026, aucun test, 4.3 lancer ✅ `spring-boot:run` le 28/11/2026 : démarrage en moins d'une seconde, arrêt seul, code 0) — Étape 4 (guide) — compiler, tester, lancer avec le Maven Wrapper
+- ▶️ **on est ici** (5.1 ✅ dépôt sur `main`, adresse de travail réglée en local et vérifiée, aucun commit ; `.gitignore` ignore désormais tout `.idea/` ; 5.2 vérification RGPD ✅ : 9 fichiers à publier, aucune adresse réelle ni numéro de téléphone, règles testées avec `git check-ignore -v` ; décision de Jean-Luc : remplacer lui-même, avant le commit, le nom du compte Windows par « Jean-Luc » dans les chemins de `CLAUDE.md` et `AVANCEMENT.md` ; 5.3 premier commit ▶️) — Étape 5 (guide) — Git : adresse de travail, vérification RGPD, premier commit
+
+## Fichiers clés du module en cours
+
+- `pom.xml` : description du projet pour Maven (identité, version de Java).
+- `src/main/java/fr/jardon/clubmailer/ClubMailerApplication.java` : classe de démarrage Spring Boot, paquetage `fr.jardon.clubmailer`.
+- `.idea/misc.xml` : réglages IntelliJ du projet (JDK `temurin-25`, niveau de langage 25).
+- `AVANCEMENT.md` et `CLAUDE.md` : mémoire du projet et repères pour Claude Code.
+- `.gitignore` : liste de ce que Git ne doit pas suivre (règles RGPD à ajouter).
+
+## Part du code écrite par Claude (suivi ouvert le 27/11/2026)
+
+- **Méthode** : lignes non vides, hors commentaires, des fichiers `.java` de `src/` (et `.ts` de `frontend/src/` à partir du Module 13), sans `target/` ni `node_modules/`. Une ligne compte « Claude » si Claude l'a écrite ou réécrite (modification directe, ou code complet en mode « corrige » recopié). Les lignes écrites par Jean-Luc à partir d'un squelette à trous ou d'un indice comptent « Jean-Luc ».
+- **Mesure** (28/11/2026) : seul fichier `.java` : `Main.java`, généré par IntelliJ (ni « Claude » ni « Jean-Luc ») ; lignes écrites par Claude : 0.
+- **Mesure** (28/11/2026, après renommage du dossier) : `Main.java` seul, 9 lignes non vides hors commentaires, générées par IntelliJ ; lignes écrites par Claude : 0.
+- **Mesure** (28/11/2026, reprise après correction de l'`artifactId`) : `Main.java` seul, 9 lignes non vides hors commentaires, générées par IntelliJ ; lignes écrites par Claude : 0.
+- **Mesure** (28/11/2026, après 2.3d) : seul fichier `.java` : `ClubMailerApplication.java`, 9 lignes non vides hors commentaires, écrites par Jean-Luc (squelette à trous) ; `Main.java` supprimé ; lignes écrites par Claude : 0.
+- **Journal des lignes écrites par Claude** :
+
+| Date | Fichier → élément | Lignes | Mode | Encore présentes ? |
+|------|-------------------|--------|------|--------------------|
+
+## Historique des modules
+
+- [ ] Module 0 — Installation et premier projet Spring Boot
+- [ ] Module 1 — Java moderne (17 → 25) pour quelqu'un qui connaît Java 8
+- [ ] Module 2 — Modéliser un participant (record, Bean Validation)
+- [ ] Module 3 — Lire le vrai export CSV, avec les tests dès le départ
+- [ ] Module 4 — Collections et Streams
+- [ ] Module 5 — Exceptions et journalisation
+- [ ] Module 6 — Intégration continue GitHub Actions ET GitLab CI
+- [ ] Module 7 — Les fondations de Spring (IoC, injection, configuration, profils)
+- [ ] Module 8 — API REST avec Spring Web
+- [ ] Module 9 — Base de données : Spring Data JPA, PostgreSQL, Flyway, Testcontainers
+- [ ] Module 10 — Import du CSV en base : service transactionnel, puis Spring Batch
+- [ ] Module 11 — Envoi des mails (Spring Mail, Mailpit, drapeau `clubmailer.envoi.mode`)
+- [ ] Module 12 — Sécurité avec Spring Security (JWT, rôles, BCrypt, CORS)
+- [ ] Module 13 — Front-end Angular
+- [ ] Module 14 — Docker et Docker Compose de bout en bout
+- [ ] Module 15 — Qualité (JaCoCo, Mockito, Spotless, PIT)
+- [ ] Module 16 — Livraison (CD) et observabilité (Actuator)
+- [ ] Module 17 (optionnel) — IA dans l'application (Spring AI)
+
+## Décisions techniques prises (à ne pas redécider)
+
+- **27/11/2026 — Pourquoi ce projet** : clone Java / Spring Boot de ClubMailer, pour couvrir les critères des offres Java de la zone (Spring Boot, Spring Data, Spring Security, Spring Batch, Angular, GitLab CI, Docker, JUnit, PostgreSQL). Revu : jamais (raison d'être du projet).
+- **27/11/2026 — Forme de l'application** : API REST Spring Boot + base PostgreSQL + front Angular, et non une application console comme ClubMailer C#. Pourquoi : c'est la forme demandée par les offres « full stack Java / Angular ». Revu au : Module 8.
+- **27/11/2026 — Tests dès le Module 3** (et non après la CI comme en C#) : Jean-Luc connaît déjà la démarche (xUnit sur ClubMailer C#). Revu au : Module 15.
+- **27/11/2026 — Tests d'intégration de la base avec Testcontainers (vrai PostgreSQL), pas H2.** Pourquoi : H2 ne se comporte pas comme PostgreSQL. Revu au : Module 9.
+- **27/11/2026 — Sécurité des envois** : drapeau `clubmailer.envoi.mode` (`SIMULATION` par défaut / `TEST` vers Mailpit ou Ethereal / `REEL` avec confirmation), sur le modèle de `Envoi:Mode` de ClubMailer C#. Revu au : Module 11.
+- **27/11/2026 — CI/CD en double** (GitHub Actions ET GitLab CI), sur les dépôts publics du compte de travail, comme ClubMailer C#. Revu au : Module 6.
+
+- **28/11/2026 — JDK : Eclipse Temurin 25** (choix de Jean-Luc, remplace le JDK Oracle ; même distribution que la future CI). Revu au : Module 6.
+- **28/11/2026 — Projet créé à la main, sans start.spring.io** (choix de Jean-Luc) : projet Maven vide par l'assistant d'IntelliJ, puis parties Spring Boot écrites à la main. Cibles : Java 25, Spring Boot 4.2.0 (version stable par défaut ce jour), jar, YAML, dépendances ajoutées module par module. Revu au : Module 7.
+
+## Ménage et tâches en attente
+
+- **28/11/2026 — Chemins anonymisés** : dans `AVANCEMENT.md` et `CLAUDE.md`, le nom du compte Windows est remplacé par `%USERPROFILE%` (il reliait l'identité de travail à l'ancien compte). Règle : ne jamais écrire le nom du compte Windows dans un fichier suivi par Git. Vérifié avant le premier commit : aucun nom de compte, email ou numéro de téléphone dans les fichiers non suivis ; `.idea/` et `target/` ignorés (`git check-ignore -v`).
+- Dossier du projet confirmé le 28/11/2026 : `%USERPROFILE%\IdeaProjects\clubmailer-java`.
+- Confirmer les noms des dépôts publics (Module 6).
+- Régler `git config user.email` sur l'adresse de travail dans le dépôt du projet (sans `--global`) avant le premier commit.
+- Ne pas copier `SKILL-tuteur-java-clubmailer.md` (profil et adresses personnelles) dans le dossier du projet : seulement `CLAUDE.md`, `AVANCEMENT.md` et `.gitignore`. ✅ Fait le 28/11/2026 : déplacé dans `%USERPROFILE%\IdeaProjects\ClubMailer-Java-kit\`.
+- Étape 5 : vérifier les règles du `.gitignore` avec `git check-ignore -v` (`.idea/workspace.xml` est déjà ignoré par `.idea/.gitignore`).
