@@ -52,8 +52,8 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - ✅ Étape 3 : *text block* (`envoi/ModeleConfirmation.java` écrit par Jean-Luc, compilé le 29/11/2026 ; restent : `final` sur la classe, virgule après l’email ; à revoir : position du `"""` final)
 - ✅ Étape 4 : énumération `ResultatEmail` et `switch` en expression (écrite par Jean-Luc, relue et compilée le 29/11/2026 ; conseillé : renommer `INVALIDE` en `FORMAT_INVALIDE` ; essai du cas manquant non rapporté)
 - ✅ Étape 5 : `Optional` (`Participant.emailRenseigne()`, utilisé par `ModeleConfirmation.corps` ; relue, `clean verify` code 0 le 29/11/2026 ; comportement avec un email blanc vérifié par Claude dans JShell)
-- ▶️ **on est ici** — Étape 6 : interface `sealed` et *pattern matching* (6.1 `envoi/ResultatEnvoi.java` à créer ▶️, 6.2 `switch` avec motifs ⬜, 6.3 vérification ⬜)
-- ⬜ Étape 7 : `toList()`, aperçu des *virtual threads*, vérification, question de fin de module, commit
+- ✅ Étape 6 : interface `sealed` et *pattern matching* (6.1 `envoi/ResultatEnvoi.java` ✅ écrit par Jean-Luc, compilé le 29/11/2026 ; conseillé : composants `destinataire`, `motif`, `erreur`, sans `public` ni `;` superflus — 6.2 `switch` avec motifs ✅ méthode nommée `resultat`, compilée le 29/11/2026, `Ignore` et `Echec` portent aussi le destinataire (ajout de Jean-Luc) ; restent : `resume`, noms des composants, import `Participant` inutile — 6.3 vérification : Jean-Luc a écrit « suite », résultats non rapportés ; `clean verify` code 0 le 29/11/2026) ✅
+- ▶️ **on est ici** — Étape 7 : 7.1 `toList()` dans JShell (résultat non rapporté, à reprendre à la question de fin de module), 7.2 aperçu des *virtual threads* ✅ (29/11/2026, affichages donnés par Jean-Luc), 7.3 retouches et vérification ✅ (`clean verify` code 0 le 29/11/2026 ; variables des motifs gardées avec le préfixe `p`), 7.4 question de fin de module ✅ (29/11/2026 ; à revoir : `map` transforme chaque élément, `toList()` crée la liste ; casse des noms de méthodes), 7.5 commit ▶️, 7.5 commit ⬜
 
 **Module 0 — Installation et premier projet Spring Boot** (terminé le 29/11/2026)
 
@@ -85,6 +85,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - **Mesure** (28/11/2026, après le premier commit) : `ClubMailerApplication.java` seul, 9 lignes non vides hors commentaires, écrites par Jean-Luc ; lignes écrites par Claude : 0.
 - **Mesure** (29/11/2026, reprise pendant le Module 1) : 32 lignes (`ClubMailerApplication.java` 9, `ModeleConfirmation.java` 14, `Participant.java` 6, `ResultatEmail.java` 3, ce dernier encore vide : auteur non constaté) ; lignes écrites par Claude : 0.
 - **29/11/2026, étape 4** : `ResultatEmail.java` complété par Jean-Luc à partir d'un squelette à trous ; lignes écrites par Claude : 0.
+- **Mesure** (29/11/2026, avant le dernier commit du Module 1) : 62 lignes (`ClubMailerApplication.java` 9, `ModeleConfirmation.java` 17, `Participant.java` 10, `ResultatEmail.java` 13, `ResultatEnvoi.java` 13) ; écrites par Claude et présentes : 18 (environ 29 %).
 - **Journal des lignes écrites par Claude** :
 
 | Date | Fichier → élément | Lignes | Mode | Encore présentes ? |
@@ -139,6 +140,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - Régler `git config user.email` sur l'adresse de travail dans le dépôt du projet (sans `--global`) avant le premier commit. ✅ Vérifié le 28/11/2026.
 - **29/11/2026 — Nom d'auteur Git** : `git config --local user.name` réglé sur le nom de travail (décision de Jean-Luc ; remplace un pseudo). Le premier commit `30307cf` porte encore l'ancien nom d'auteur : à corriger avant le premier push si Jean-Luc le veut (`git commit --amend --reset-author --no-edit`). `CLAUDE.md` dit maintenant où lire l'identité de travail sans la recopier.
 - **29/11/2026 — Nom d'auteur du premier commit** ✅ réglé : l'historique local ne contient plus `30307cf` ; `e175c10` et `0d0f06d` portent le nom et l'adresse de travail. La ligne précédente sur `30307cf` est close.
+- **29/11/2026 — Premier envoi constaté** : `origin/main` et `cicd/main` sur `3d42e98` (références locales). `cicd` utilise les alias SSH et les comptes de travail ; le nom du dépôt GitLab déclaré est `clubmail_java`, différent de la convention (à confirmer par Jean-Luc). Vérification de l'historique : aucun nom d'ancien compte, adresse hors `@example.com` ni téléphone. Visibilité des dépôts non vérifiée. La ligne ci-dessous (« Rien n'a encore été poussé ») est dépassée.
 - **29/11/2026 — Remotes vérifiés** : `origin` = le dépôt privé (même modèle que ClubMailer C#), `cicd` = les deux dépôts publics de travail. Rien n'a encore été poussé (aucune référence distante).
 - **Avant tout `git push`** (Jean-Luc s'en occupe) : vérifier avec `git remote -v` que les adresses de `cicd` utilisent les alias SSH de travail et désignent les bons comptes et dépôts (convention : section « Repères techniques » du skill). Vérifier que le dépôt de `origin` est privé.
 - Ne pas copier `SKILL-tuteur-java-clubmailer.md` (profil et adresses personnelles) dans le dossier du projet : seulement `CLAUDE.md`, `AVANCEMENT.md` et `.gitignore`. ✅ Fait le 28/11/2026 : déplacé dans `%USERPROFILE%\IdeaProjects\ClubMailer-Java-kit\`.
