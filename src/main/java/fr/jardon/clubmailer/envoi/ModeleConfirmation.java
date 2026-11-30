@@ -1,7 +1,7 @@
 package fr.jardon.clubmailer.envoi;
 
 import fr.jardon.clubmailer.participant.Participant;
-import fr.jardon.clubmailer.participant.ResultatEmail;
+import fr.jardon.clubmailer.participant.FormatEmail;
 
 public final class ModeleConfirmation {
 
@@ -17,6 +17,6 @@ public final class ModeleConfirmation {
                Cordialement.
                """.formatted(
                 pParticipant.nomComplet(),
-                pParticipant.emailRenseigne().orElse(ResultatEmail.VIDE.libelle()));
+                pParticipant.emailRenseigne().orElse(FormatEmail.VIDE.libelle()));
     }
 }
