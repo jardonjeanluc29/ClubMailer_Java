@@ -1,6 +1,6 @@
 package fr.jardon.clubmailer.participant;
 
-public enum ResultatEmail {
+public enum FormatEmail {
     FORMAT_INVALIDE,
     FORMAT_VALIDE,
     VIDE;
