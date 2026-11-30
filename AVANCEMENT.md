@@ -50,17 +50,19 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 - **30/11/2026 — Reprise (« reprends ») pendant l'étape 5 du Module 2.** `.\mvnw.cmd -q clean verify` **en échec** (code 1, lancé par Claude) : `VerificationEmail.java` ligne 25, `')' expected`. Autres constats dans ce fichier : import `javax.xml.validation.Validator` au lieu de celui de `jakarta.validation` (masqué par une conversion de type ligne 13) ; `Validator` créé dans le constructeur et non reçu par lui ; test `isBlank()` placé avant `isEmpty()`, donc `VIDE` jamais renvoyé ; email `null` non géré ; `validate` appelée sur le texte et utilisée comme un booléen. Écart : dans `Participant.java`, `date` et `bonnet` sont en commentaire. Git : branche `module2`, au même commit `02641b2` que `main` ; étapes 1 à 5 non commitées ; `Sexe.java` et `VerificationEmail.java` indexés puis modifiés ; `02641b2` absent des références locales `origin/main` et `cicd/main`. Temurin 25.0.5.1, `JAVA_HOME` d'accord, aucune variable `CLUBMAILER_*` ni `SPRING_*`. Vérification RGPD (fichiers suivis et historique local : anciens comptes, emails hors `@example.com`, téléphones, auteurs, fichiers sensibles) : rien trouvé. **Prochain : étape 5, Jean-Luc corrige `VerificationEmail.java`.**
 
+- **30/11/2026 — Module 2 terminé.** `.\mvnw.cmd -q clean verify` code 0 sur `3cf47cb` (lancé par Claude, aucun test). Commits faits par Jean-Luc, arbre de travail propre avant cette mise à jour ; `ResultatEmail` renommé `FormatEmail`, `ResultatSexe` renommé `Sexe` (le renommage d'IntelliJ a aussi remplacé des noms dans les anciennes entrées de ce fichier). Références locales : `origin/module2` et `cicd/main` sur `3cf47cb`, `origin/main` sur `a970c66` ; branche locale `module3` créée. Vérification RGPD de l'historique local : rien trouvé. Reste ouvert, reporté au Module 3 : `Sexe.depuisTexte` lève une exception sur un texte comme « Homme » ; `@Email` accepte une adresse sans point dans le domaine. Facultatif : commentaire long de `VerificationEmail`. À noter : le commit `925d73b` renomme `FormatEmail.java` avant le contenu (compilation non vérifiée commit par commit). **Prochain : ouverture du Module 3 (lire l'export CSV, premiers tests).**
+
 ## Plan en cours
 
-**Module 2 — Modéliser un participant** (ouvert le 30/11/2026, mode « guide »)
+**Module 2 — Modéliser un participant** (ouvert et terminé le 30/11/2026, mode « guide »)
 
 - **Objectif final** : un `record Participant` complété, dont les règles (champs obligatoires, forme de l'email) sont déclarées avec Bean Validation et vérifiées dans JShell, avec `.\mvnw.cmd verify` vert.
 - ✅ Étape 1 : dépendance `spring-boot-starter-validation` dans `pom.xml` (écrite par Jean-Luc ; `compile` code 0 et Hibernate Validator 9.1.6.Final vérifiés le 30/11/2026)
-- ✅ Étape 2 : énumération du sexe et renommage des résultats d'email (renommage commité par Jean-Luc `02641b2` sur la branche `module2` ; `participant/ResultatSexe.java`, valeurs `H`, `F`, `I`, avec `libelle()`, écrite par Jean-Luc, `clean compile` code 0 le 30/11/2026 ; conseillé : nom `Sexe`, valeur `NON_RENSEIGNE`, « Femme » avec majuscule)
-- ✅ Étape 3 : `participant/Participant` complété par Jean-Luc (`nom`, `prenom`, `epreuve`, `email`, `licence`, `date`, `bonnet`, `mobile`, `sexe`, `club`, méthode `bigouden()`), contraintes posées ; relu, `clean verify` code 0 le 30/11/2026 ; reste (constaté à la reprise du 30/11/2026) : `date` et `bonnet` en commentaire, à rétablir ou à reporter au Module 3
+- ✅ Étape 2 : énumération du sexe et renommage des résultats d'email (renommage commité par Jean-Luc `02641b2` sur la branche `module2` ; `participant/ResultatSexe.java`, valeurs `H`, `F`, `I`, avec `libelle()`, écrite par Jean-Luc, `clean compile` code 0 le 30/11/2026 ; conseillé : nom `Sexe`, valeur `NON_RENSEIGNE`, « Femme » avec majuscule : réglé le 30/11/2026, fichier `participant/Sexe.java`)
+- ✅ Étape 3 : `participant/Participant` complété par Jean-Luc (`nom`, `prenom`, `epreuve`, `email`, `licence`, `date`, `bonnet`, `mobile`, `sexe`, `club`, méthode `bigouden()`), contraintes posées ; relu, `clean verify` code 0 le 30/11/2026 ; reste (constaté à la reprise du 30/11/2026) : `date` et `bonnet` en commentaire, à rétablir ou à reporter au Module 3 : réglé le 30/11/2026, les deux composants sont rétablis
 - ✅ Étape 4 : `Validator` essayé dans JShell par Jean-Luc le 30/11/2026 (champs et email invalides signalés ; email `""` accepté, email fait d'espaces refusé) ; `Sexe.depuisTexte` ajoutée, corrigée avec `isBlank()`, `clean verify` code 0 ; à revoir : `""` passe `@Email`
 - ✅ Étape 5 (terminée le 30/11/2026) : `participant/VerificationEmail` (renvoie un `FormatEmail`, `Validator` reçu par le constructeur) : commencée par Jean-Luc ; import du `Validator` corrigé, `clean compile` code 0 le 30/11/2026 (remplace l'échec noté dans « Dernier état »). Mode « guide » : 5.1 ✅ `Validator` reçu par le constructeur (écrit par Jean-Luc, `clean compile` code 0 le 30/11/2026 ; import `Validation` inutile : retiré le 30/11/2026), 5.2 ✅ cas `VIDE` avec `emailRenseigne().isEmpty()` (écrit par Jean-Luc, `clean compile` code 0 le 30/11/2026), 5.3 ✅ forme de l'email avec `validateProperty(pParticipant, "email")` (écrit par Jean-Luc, `clean verify` code 0 le 30/11/2026 ; import `Email` inutile et paramètre `Validator` de la méthode privée : réglés le 30/11/2026 ; facultatif : commentaire plus court), 5.4 ✅ essai dans JShell par Jean-Luc (résultats conformes ; cas `null` non essayé par Jean-Luc, vérifié par Claude ; nom vide à reprendre à la question de fin de module)
-- ▶️ Étape 6 : `verify` ✅ (code 0 le 30/11/2026), question de fin de module (30/11/2026 : question 1 juste ; à revoir : l'objet est créé même avec un email invalide, un seul `Validator` partagé par tous les participants ; nouvelle question réussie le 30/11/2026), décision sur `date` et `bonnet` et sur `Sexe`, commit
+- ✅ Étape 6 (terminée le 30/11/2026, `clean verify` code 0 sur `3cf47cb`) : `verify` ✅ (code 0 le 30/11/2026), question de fin de module (30/11/2026 : question 1 juste ; à revoir : l'objet est créé même avec un email invalide, un seul `Validator` partagé par tous les participants ; nouvelle question réussie le 30/11/2026), décision sur `date` et `bonnet` et sur `Sexe` (réglées), commits faits par Jean-Luc
 - Règle métier : un email invalide ne rejette pas le participant, il est classé (`FormatEmail`).
 
 **Module 1 — Java moderne (17 → 25)** (ouvert et terminé le 29/11/2026, mode « guide »)
@@ -87,8 +89,8 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 - `pom.xml` : description du projet pour Maven (identité, version de Java).
 - `src/main/java/fr/jardon/clubmailer/participant/Participant.java` : `record` d'un participant, ses contraintes Bean Validation et les méthodes `nomComplet()`, `emailRenseigne()`, `bigouden()`.
-- `src/main/java/fr/jardon/clubmailer/participant/ResultatSexe.java` : énumération du sexe, avec `libelle()` et `depuisTexte(...)`.
-- `src/main/java/fr/jardon/clubmailer/participant/VerificationEmail.java` : classe l'email d'un participant dans un `FormatEmail` (étape 5, en cours).
+- `src/main/java/fr/jardon/clubmailer/participant/Sexe.java` : énumération du sexe, avec `libelle()` et `depuisTexte(...)`.
+- `src/main/java/fr/jardon/clubmailer/participant/VerificationEmail.java` : classe l'email d'un participant dans un `FormatEmail`.
 - `src/main/java/fr/jardon/clubmailer/participant/ResultatEmail.java` : énumération du résultat de vérification d'un email, avec `libelle()`.
 - `src/main/java/fr/jardon/clubmailer/envoi/ModeleConfirmation.java` : texte du mail de confirmation (*text block*).
 - `src/main/java/fr/jardon/clubmailer/ClubMailerApplication.java` : classe de démarrage Spring Boot, paquetage `fr.jardon.clubmailer`.
@@ -120,12 +122,13 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - **Mesure** (29/11/2026, fin de l'étape 5) : 49 lignes ; écrites par Claude et présentes : 18 (environ 37 %).
 - **Mesure** (30/11/2026, reprise pendant l'étape 5 du Module 2) : 122 lignes (`ClubMailerApplication.java` 9, `ModeleConfirmation.java` 17, `ResultatEnvoi.java` 13, `Participant.java` 26, `FormatEmail.java` 13, `Sexe.java` 20, `VerificationEmail.java` 24) ; écrites par Claude et présentes : 13 (environ 11 %) ; 5 lignes de `FormatEmail.java` réécrites par Jean-Luc (`02641b2`).
 - **Mesure** (30/11/2026, fin de l'étape 5 du Module 2) : 118 lignes (`VerificationEmail.java` 20, autres fichiers inchangés) ; écrites par Claude et présentes : 13 (environ 11 %).
+- **Mesure** (30/11/2026, fin du Module 2) : 120 lignes (`ClubMailerApplication.java` 9, `ModeleConfirmation.java` 17, `ResultatEnvoi.java` 13, `FormatEmail.java` 13, `Participant.java` 28, `Sexe.java` 20, `VerificationEmail.java` 20) ; écrites par Claude et présentes : 11 (environ 9 %), après réécriture par Jean-Luc d'une ligne de `FormatEmail.java` et d'une ligne de `ModeleConfirmation.java`.
 
 ## Historique des modules
 
 - [x] Module 0 — Installation et premier projet Spring Boot (29/11/2026)
 - [x] Module 1 — Java moderne (17 → 25) pour quelqu'un qui connaît Java 8 (29/11/2026)
-- [ ] Module 2 — Modéliser un participant (record, Bean Validation)
+- [x] Module 2 — Modéliser un participant (record, Bean Validation) (30/11/2026)
 - [ ] Module 3 — Lire le vrai export CSV, avec les tests dès le départ
 - [ ] Module 4 — Collections et Streams
 - [ ] Module 5 — Exceptions et journalisation
