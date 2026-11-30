@@ -1,15 +1,15 @@
 package fr.jardon.clubmailer.participant;
 
 public enum ResultatEmail {
-    INVALIDE,
-    VALIDE,
+    FORMAT_INVALIDE,
+    FORMAT_VALIDE,
     VIDE;
 
     public String libelle() {
         return switch (this) {
-            case INVALIDE -> "format d'email invalide";
-            case VALIDE   -> "format d'email valide";
-            case VIDE     -> "email absent";
+            case FORMAT_INVALIDE -> "format d'email invalide";
+            case FORMAT_VALIDE   -> "format d'email valide";
+            case VIDE     -> "non renseigné";
         };
     }
 }
