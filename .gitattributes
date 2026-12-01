@@ -1,0 +1,15 @@
+#Règle de gestion CRF / LF
+#LF (Line Feed — \n) : Utilise un seul caractère pour passer à la ligne suivante. C'est le standard sur Linux et macOS.
+#CRLF (Carriage Return + Line Feed — \r\n) : Utilise deux caractères (retour au début de la ligne, puis descente d'une ligne,
+#comme sur une vieille machine à écrire). C'est le standard historique de Windows.
+
+#Tableau comparatif
+#Critère	LF (\n)	CRLF (\r\n)
+#Systèmes principaux	Linux, macOS, Unix	Windows
+#Taille par saut de ligne	1 octet	2 octets
+#Usage recommandé	Standard moderne (Web, Docker, Java, scripts bash)	Fichiers spécifiques à Windows (.bat, .ps1)
+
+#Motif :
+#Ne pas modifié la structure de l'encodage du fichier CSV
+/src/test/resources/fixtures/*.csv -text
+
