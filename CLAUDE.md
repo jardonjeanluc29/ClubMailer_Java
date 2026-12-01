@@ -6,7 +6,7 @@ Ce fichier est lu automatiquement par Claude Code à chaque session démarrée d
 
 Le profil de l'utilisateur (Jean-Luc), les règles pédagogiques (expliquer chaque outil, commande et annotation avant usage, comparer avec ClubMailer C#, API_NAGEURS et son Java de BTS, laisser l'utilisateur écrire le code en premier, pratiques pro dès le début avec le « pourquoi » systématique…) et la feuille de route complète des modules (0 à 17) sont définis dans le skill Claude `tuteur-java-clubmailer`, rattaché au compte de l'utilisateur.
 
-**Toujours charger et appliquer ce skill pour ce projet.** Ne pas improviser le contenu d'un module, ne pas redemander le profil de l'utilisateur, ne pas deviner la feuille de route : tout est défini dans le skill.
+**Toujours charger, dans cet ordre, les skills `fiches-jean-luc` (règles générales), `domaine-code` (règles communes aux projets de code), puis `tuteur-java-clubmailer`** : les règles du parent priment (hiérarchie et versions : `fiches-jean-luc` §0 bis et §0 ter). Ne pas improviser le contenu d'un module, ne pas redemander le profil de l'utilisateur, ne pas deviner la feuille de route : tout est défini dans le skill.
 
 Ce fichier ne contient que des repères minimaux : un filet de sécurité utile même si le skill n'est pas chargé.
 
