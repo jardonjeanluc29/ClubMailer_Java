@@ -10,39 +10,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class SexeTest {
 
+    // Version NON Paramétrée pour F
     @Test
-    @ValueSource
-    public void switchSexeDepuisTexte_texteSexeFemme_RenvoieSexeValeurFemme() {
+    public void sexeDepuisTexte_texteSexeFemme_RenvoieSexeValeurFemme() {
         // Arrange :
-        String[] sexeFemme = {"F", "f","Femme", "FEMME", "femme", "feminin", "féminin", "Féminin"};
+        String[] sexeFemme = {"F", "f", " f ", " femme ","Femme", "FEMME", "femme", "feminin", "féminin", "Féminin"};
         // Act :
         // Ici on peut simplifier la lambda lambda -> method(lambda)   par "Sexe::method"
-        List<Sexe> listeResultat = Arrays.stream(sexeFemme).map(Sexe::switchSexeDepuisTexte).toList();
+        List<Sexe> listeResultat = Arrays.stream(sexeFemme).map(Sexe::sexeDepuisTexte).toList();
         // Assert :
         assertThat(listeResultat).isNotEmpty().containsOnly(Sexe.F);
     }
-    // Version Paramétré pour F
+
+    // Version Paramétrée pour H
     @ParameterizedTest
-    @ValueSource(strings = {"F", "f", " f ", " femme ","Femme", "FEMME", "femme", "feminin", "féminin", "Féminin"})
-    public void SwitchSexeDepuisTexte_texteSexeFemme_RenvoieSexeValeurFemme(String texteSexe) {
+    @ValueSource(strings = {"H", "h", "m", "M", "Homme", "HOMME", "masculin", "MASCULIN", " homme ", " m ", " masculin "})
+    public void sexeDepuisTexte_texteSexeHomme_RenvoieSexeValeurHomme(String texteSexe) {
         // Assert :
-        assertThat(Sexe.switchSexeDepuisTexte(texteSexe)).isEqualTo(Sexe.F);
+        assertThat(Sexe.sexeDepuisTexte(texteSexe)).isEqualTo(Sexe.H);
     }
 
-    // Version Paramétré pour H
-    @ParameterizedTest
-    @ValueSource(strings = {"H", "h", "m", "M", "Homme", "HOMME", "Homme", "masculin", "MASCULIN", " homme ", " m ", " masculin "})
-    public void SwitchSexeDepuisTexte_texteSexeHomme_RenvoieSexeValeurHomme(String texteSexe) {
-        // Assert :
-        assertThat(Sexe.switchSexeDepuisTexte(texteSexe)).isEqualTo(Sexe.H);
-    }
-
-    // Version Paramétré pour NON_RENSEIGNE
+    // Version Paramétrée pour NON_RENSEIGNE
     @ParameterizedTest
     @NullSource
-    @ValueSource(strings = {"sdfgsdf", "SDD","A", "", "home", "mascu", "     ", "     _", "@masculin", "@F", "'F'", "`H`"})
-    public void SwitchSexeDepuisTexte_texteSexeNonRenseigne_RenvoieSexeValeurNON_RENSEIGNE(String texteSexe) {
+    @ValueSource(strings = {"sdfgsdf", "SDD","A", "", "home", "mascu", "     ", "     _", "654", "@masculin", "@F", "'F'", "`H`"})
+    public void sexeDepuisTexte_texteSexeNonRenseigne_RenvoieSexeValeurNON_RENSEIGNE(String texteSexe) {
         // Assert :
-        assertThat(Sexe.switchSexeDepuisTexte(texteSexe)).isEqualTo(Sexe.NON_RENSEIGNE);
+        assertThat(Sexe.sexeDepuisTexte(texteSexe)).isEqualTo(Sexe.NON_RENSEIGNE);
     }
 }
