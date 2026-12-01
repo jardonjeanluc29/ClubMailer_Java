@@ -1,7 +1,5 @@
 package fr.jardon.clubmailer.participant;
 
-import jakarta.validation.constraints.Null;
-
 import java.util.Locale;
 
 public enum Sexe {
@@ -18,7 +16,7 @@ public enum Sexe {
         };
     }
 
-    public static Sexe switchSexeDepuisTexte(String pParticipantSexe) {
+    public static Sexe sexeDepuisTexte(String pParticipantSexe) {
         if (pParticipantSexe == null || pParticipantSexe.isBlank()) {
             return Sexe.NON_RENSEIGNE;
         }
