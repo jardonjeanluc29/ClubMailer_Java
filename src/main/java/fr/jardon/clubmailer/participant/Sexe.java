@@ -1,5 +1,7 @@
 package fr.jardon.clubmailer.participant;
 
+import jakarta.validation.constraints.Null;
+
 import java.util.Locale;
 
 public enum Sexe {
@@ -16,11 +18,15 @@ public enum Sexe {
         };
     }
 
-
-    public static Sexe depuisTexte(String pParticipantSexe) {
+    public static Sexe switchSexeDepuisTexte(String pParticipantSexe) {
         if (pParticipantSexe == null || pParticipantSexe.isBlank()) {
             return Sexe.NON_RENSEIGNE;
         }
-        return Sexe.valueOf(pParticipantSexe.trim().toUpperCase(Locale.ROOT));
+        return switch (pParticipantSexe.toLowerCase(Locale.ROOT).trim()) {
+            case "h", "homme", "masculin", "m" -> Sexe.H;
+            case "f", "femme", "feminin", "féminin" -> Sexe.F;
+            default -> Sexe.NON_RENSEIGNE;
+        };
     }
+
 }
