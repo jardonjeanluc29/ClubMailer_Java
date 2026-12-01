@@ -52,7 +52,25 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 - **30/11/2026 — Module 2 terminé.** `.\mvnw.cmd -q clean verify` code 0 sur `3cf47cb` (lancé par Claude, aucun test). Commits faits par Jean-Luc, arbre de travail propre avant cette mise à jour ; `ResultatEmail` renommé `FormatEmail`, `ResultatSexe` renommé `Sexe` (le renommage d'IntelliJ a aussi remplacé des noms dans les anciennes entrées de ce fichier). Références locales : `origin/module2` et `cicd/main` sur `3cf47cb`, `origin/main` sur `a970c66` ; branche locale `module3` créée. Vérification RGPD de l'historique local : rien trouvé. Reste ouvert, reporté au Module 3 : `Sexe.depuisTexte` lève une exception sur un texte comme « Homme » ; `@Email` accepte une adresse sans point dans le domaine. Facultatif : commentaire long de `VerificationEmail`. À noter : le commit `925d73b` renomme `FormatEmail.java` avant le contenu (compilation non vérifiée commit par commit). **Prochain : ouverture du Module 3 (lire l'export CSV, premiers tests).**
 
+- **01/12/2026 — Reprise (« reprends »).** Code relu, aucun changement depuis `3cf47cb` hors `AVANCEMENT.md`. `.\mvnw.cmd -q clean verify` code 0 (lancé par Claude, aucun test) ; Temurin 25.0.5.1, `JAVA_HOME` d'accord ; aucune variable `CLUBMAILER_*` ni `SPRING_*` ; pas de `.claude/settings.json`. Branche `module3` au commit `38a65e7`, présent sur la référence locale `origin/module3` ; `cicd/main` sur `3cf47cb`, `origin/main` sur `a970c66`. `src/test/java` vide, dossier des fixtures pas encore créé. Vérification RGPD (fichiers suivis, historique local, auteurs, fichiers sensibles) : rien trouvé. Part du code écrite par Claude : 11 lignes sur 120. Écart ajusté : « Fichiers clés » citait encore `ResultatEmail.java`. **Prochain : ouverture du Module 3.**
+
+- **01/12/2026 — Module 3 ouvert** (pourquoi, notions, comparaisons, livrable, plan présentés ; étape 1 détaillée). Aucun code écrit. **Prochain : étape 1, Jean-Luc écrit `src/test/java/fr/jardon/clubmailer/participant/SexeTest.java`.**
+
 ## Plan en cours
+
+**Module 3 — Lire l'export CSV, avec les tests dès le départ** (ouvert le 01/12/2026, mode « guide »)
+
+- **Objectif final** : un `LecteurParticipants` qui lit les formats A et B de l'export, refuse un format inconnu avec un message clair, couvert par des tests JUnit sur de faux CSV, avec `.\mvnw.cmd verify` vert.
+- ✅ Étape 1 : premier test JUnit (`SexeTest`, écrit par Jean-Luc le 01/12/2026 ; ce test passe)
+- ▶️ Étape 2 : test qui reproduit le problème de `depuisTexte`, puis correction. Constaté le 01/12/2026 : `.\mvnw.cmd test` lance 30 tests, 1 erreur (l'ancien `depuisTexte` sur un texte inconnu) ; Jean-Luc a écrit `switchSexeDepuisTexte` et des tests paramétrés. 2.3 espaces autour du texte ✅ (réglé le 01/12/2026 : 37 tests, seule l'ancienne erreur reste). Reste : 2.4 supprimer l'ancienne méthode et ses tests, renommer, import `Null` inutile dans `Sexe.java`, casse des noms de tests ; « M » et « m » donnent `Sexe.H` (réglé le 01/12/2026, tests ajoutés par Jean-Luc) ; 2.5 tests verts. Constaté le 01/12/2026 : `.\mvnw.cmd clean verify` code 0, 36 tests (cas `null` ajouté par Jean-Luc) ; nettoyage 2.4 encore à faire avant le commit (code en commentaire, test en double, « 654 », import `Null`, renommage, noms et `public` des tests, import inutiles)
+- ⬜ Étape 3 : faux CSV format A dans `src/test/resources/fixtures/`, lecture des lignes (`Path`, `Files`, `try-with-resources`)
+- ⬜ Étape 4 : Apache Commons CSV, `ResultatLecture`, `LecteurParticipants` pour le format A
+- ⬜ Étape 5 : noms de colonnes acceptés, colonnes obligatoires, lignes vides et en-têtes répétés
+- ⬜ Étape 6 : détection du séparateur, format inconnu refusé
+- ⬜ Étape 7 : détection de l'encodage (UTF-8 strict, puis Windows-1252), format B
+- ⬜ Étape 8 : `@Email` et le domaine sans point, test puis décision
+- ⬜ Étape 9 : fin de module (`verify`, vérification RGPD, question, commits)
+- À décider à l'étape 4 : `Participant` n'a pas de date de naissance (ClubMailer C# en lit une).
 
 **Module 2 — Modéliser un participant** (ouvert et terminé le 30/11/2026, mode « guide »)
 
@@ -91,7 +109,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - `src/main/java/fr/jardon/clubmailer/participant/Participant.java` : `record` d'un participant, ses contraintes Bean Validation et les méthodes `nomComplet()`, `emailRenseigne()`, `bigouden()`.
 - `src/main/java/fr/jardon/clubmailer/participant/Sexe.java` : énumération du sexe, avec `libelle()` et `depuisTexte(...)`.
 - `src/main/java/fr/jardon/clubmailer/participant/VerificationEmail.java` : classe l'email d'un participant dans un `FormatEmail`.
-- `src/main/java/fr/jardon/clubmailer/participant/ResultatEmail.java` : énumération du résultat de vérification d'un email, avec `libelle()`.
+- `src/main/java/fr/jardon/clubmailer/participant/FormatEmail.java` : énumération du format d'un email (invalide, valide, vide), avec `libelle()`.
 - `src/main/java/fr/jardon/clubmailer/envoi/ModeleConfirmation.java` : texte du mail de confirmation (*text block*).
 - `src/main/java/fr/jardon/clubmailer/ClubMailerApplication.java` : classe de démarrage Spring Boot, paquetage `fr.jardon.clubmailer`.
 - `.idea/misc.xml` : réglages IntelliJ du projet (JDK `temurin-25`, niveau de langage 25).
