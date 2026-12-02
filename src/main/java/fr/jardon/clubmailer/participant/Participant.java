@@ -12,9 +12,10 @@ public record Participant(
         @NotBlank(message = "Le nom du participant est requis.") String nom,
         @NotBlank(message = "Le prénom du participant est requis.") String prenom,
         @Email(message = "Le format de l'email doit être valide.")String email,
-        @NotBlank(message = "Le numéro de licence du participant est requis.") String licence,
         @NotNull(message = "Le sexe du participant est requis.") Sexe sexe,
+        String dateDeNaissance,
         String mobile,
+        @NotBlank(message = "Le numéro de licence du participant est requis.") String licence,
         String club
 ) {
     public boolean bigouden() {
