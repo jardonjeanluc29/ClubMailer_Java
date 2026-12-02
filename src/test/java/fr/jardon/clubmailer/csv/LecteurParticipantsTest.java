@@ -8,7 +8,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
 public class LecteurParticipantsTest {
@@ -68,5 +69,20 @@ public class LecteurParticipantsTest {
                 () -> assertThat(resultatLecture.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendue),
                 () -> assertThat(resultatLecture.listeParticipants()).extracting(p -> p).asList().containsAll(listeParticipantsAttendue)
         );
+    }
+
+
+    @Test
+    void  lirePath_FormatASanSLicence_RenvoieIllegalArgumentException() {
+        // Arrange :
+        Path pathCsvSansLicence = LectureFichierTest.FORMAT_A_SANS_LICENCE;
+        String headerAttendu = LecteurParticipants.LICENCE_COLONNE;
+        // Act & Assert :
+        LecteurParticipants lecteurParticipant = new LecteurParticipants();
+        assertThatThrownBy(() -> lecteurParticipant.lirePath(pathCsvSansLicence))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("headers est manquant")
+                .hasMessageContaining(headerAttendu);
+
     }
 }
