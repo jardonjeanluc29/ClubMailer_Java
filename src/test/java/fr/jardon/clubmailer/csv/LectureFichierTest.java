@@ -7,17 +7,18 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class LectureFichierTest {
 
     static final Path FORMAT_A_VALIDE = Path.of("src", "test", "resources", "fixtures", "format_a_valide.csv");
-    private static final Path FORMAT_A_SANS_LICENCE = Path.of("src", "test", "resources", "fixtures", "format_a_sans_licence.csv");
-    private static final Path FORMAT_B_ENTETES_REPETEES = Path.of("src", "test", "resources", "fixtures", "format_b_entetes_repetes.csv");
-    private static final Path FORMAT_B_VALIDE = Path.of("src", "test", "resources", "fixtures", "format_b_valide.csv");
-    private static final Path FORMAT_INCONNU_VIRGULE = Path.of("src", "test", "resources", "fixtures", "format_inconnu_virgule.csv");
-    private static final Path FICHIER_INEXISTANT = Path.of("src", "test", "resources", "fixtures", "aucun.csv");
+    static final Path FORMAT_A_SANS_LICENCE = Path.of("src", "test", "resources", "fixtures", "format_a_sans_licence.csv");
+    static final Path FORMAT_B_ENTETES_REPETEES = Path.of("src", "test", "resources", "fixtures", "format_b_entetes_repetes.csv");
+    static final Path FORMAT_B_VALIDE = Path.of("src", "test", "resources", "fixtures", "format_b_valide.csv");
+    static final Path FORMAT_INCONNU_VIRGULE = Path.of("src", "test", "resources", "fixtures", "format_inconnu_virgule.csv");
+    static final Path FICHIER_INEXISTANT = Path.of("src", "test", "resources", "fixtures", "aucun.csv");
 
     @Test
     void readAllLines_formatAValide_renvoieQuatreLignesAvecBom() throws IOException {
