@@ -6,15 +6,15 @@ import java.util.Locale;
 import java.util.Optional;
 
 public record Participant(
+        String date,
+        @NotBlank(message = "Le nom de l'épreuve du participant est requis.") String epreuve,
+        String bonnet,
         @NotBlank(message = "Le nom du participant est requis.") String nom,
         @NotBlank(message = "Le prénom du participant est requis.") String prenom,
-        @NotBlank(message = "Le nom de l'épreuve du participant est requis.") String epreuve,
         @Email(message = "Le format de l'email doit être valide.")String email,
         @NotBlank(message = "Le numéro de licence du participant est requis.") String licence,
-        String date,
-        String bonnet,
-        String mobile,
         @NotNull(message = "Le sexe du participant est requis.") Sexe sexe,
+        String mobile,
         String club
 ) {
     public boolean bigouden() {
