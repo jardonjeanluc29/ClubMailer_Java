@@ -2,7 +2,6 @@ package fr.jardon.clubmailer.csv;
 
 import fr.jardon.clubmailer.participant.Participant;
 import fr.jardon.clubmailer.participant.Sexe;
-import jakarta.validation.constraints.Email;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -19,19 +18,6 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 public class LecteurParticipants {
 
-    static final String DATE_COLONNE = "date";
-    static final String EPREUVE_COLONNE = "epreuve";
-    static final String BONNET_COLONNE = "N° Bonnet";
-    static final String NOM_COLONNE = "nom";
-    static final String PRENOM_COLONNE = "prenom";
-    static final String EMAIL_COLONNE = "email";
-    static final String SEXE_COLONNE = "sexe";
-    static final String DATE_NAISSANCE_COLONNE = "Date de Naissance";
-    static final String MOBILE_COLONNE = "mobile";
-    static final String LICENCE_COLONNE = "N° de licence";
-    static final String CLUB_COLONNE = "club";
-    static final List<String> COLONNE_MVP = List.of(EPREUVE_COLONNE, NOM_COLONNE, PRENOM_COLONNE, EMAIL_COLONNE, LICENCE_COLONNE);
-
     private BufferedReader detecterFichier(Path pPath) throws IOException {
         try {
             BufferedReader lecteur = Files.newBufferedReader(pPath, UTF_8);
@@ -45,16 +31,6 @@ public class LecteurParticipants {
         } catch (IOException ioEx) {
             throw new IOException("[Fichier]Lecture impossible : " + pPath, ioEx);
         }
-    }
-
-    public void detecterHeaderManquantMVP(Map<String, Integer> pMap) {
-        List<String> headerManquantMVP = new ArrayList<>();
-            for (String colonne : COLONNE_MVP) {
-                if (!pMap.containsKey(colonne)) {
-                    headerManquantMVP.add(colonne);
-                }
-            }
-            if (!headerManquantMVP.isEmpty()) { throw new IllegalArgumentException("[Fichier] Un ou plusieurs headers est manquant : " + String.join(",", headerManquantMVP)); }
     }
 
     public List<String> lireFichierCsv(Path pPathCsv) throws IOException {
@@ -83,22 +59,23 @@ public class LecteurParticipants {
             try (CSVParser lecteurCsv = CSVParser.parse(lecteurfichier, cfgLecteur)) {
                 // Detecter Headers MVP Manquant :
                 Map<String, Integer> headers= lecteurCsv.getHeaderMap();
-                detecterHeaderManquantMVP(headers);
+                VerificateurHeader verificateurHeader = new VerificateurHeader(headers);
+                verificateurHeader.headersBuilder();
 
                 List<Participant> listeParticipants = new ArrayList<Participant>();
                 for (CSVRecord record : lecteurCsv) {
                     listeParticipants.add(new Participant(
-                            record.get(DATE_COLONNE),
-                            record.get(EPREUVE_COLONNE),
-                            record.get(BONNET_COLONNE),
-                            record.get(NOM_COLONNE),
-                            record.get(PRENOM_COLONNE),
-                            record.get(EMAIL_COLONNE),
-                            Sexe.sexeDepuisTexte(record.get(SEXE_COLONNE)),
-                            record.get(DATE_NAISSANCE_COLONNE),
-                            record.get(MOBILE_COLONNE),
-                            record.get(LICENCE_COLONNE),
-                            record.get(CLUB_COLONNE)
+                            record.get(Colonnes.DATE.name()),
+                            record.get(Colonnes.EPREUVE.name()),
+                            record.get(Colonnes.BONNET.name()),
+                            record.get(Colonnes.NOM.name()),
+                            record.get(Colonnes.PRENOM.name()),
+                            record.get(Colonnes.EMAIL.name()),
+                            Sexe.sexeDepuisTexte(record.get(Colonnes.SEXE.name())),
+                            record.get(Colonnes.DATE_NAISSANCE.name()),
+                            record.get(Colonnes.MOBILE.name()),
+                            record.get(Colonnes.LICENCE.name()),
+                            record.get(Colonnes.CLUB.name())
                     ));
                 }
                 int nombreDeLignesFichierBrut = listeParticipants.size();
@@ -111,5 +88,17 @@ public class LecteurParticipants {
     private void afficherContenuFichierBrut(Path pPathCsv) throws IOException {
         List<String> contenu = lireFichierCsv(pPathCsv);
         contenu.stream().forEach(System.out::println);
+    }
+
+    private String lireCaseRecord(CSVRecord pLigneRecord, Map<Colonnes, String> pMapHeaders, Colonnes pConstanteColonne) {
+        // Ici j'interroge le dictionnaire pour trouver une ligne de la map
+        String nomColonne = pMapHeaders.get(pConstanteColonne);
+        if (nomColonne != null && pLigneRecord.isMapped(nomColonne)) {
+            String caseRecord = pLigneRecord.get(nomColonne);
+            if (caseRecord != null && !caseRecord.isBlank()) {
+                return caseRecord;
+            }
+        }
+        return null;
     }
 }
