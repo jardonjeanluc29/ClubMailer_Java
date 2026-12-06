@@ -5,9 +5,12 @@ import fr.jardon.clubmailer.participant.Sexe;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -173,7 +176,7 @@ public class LecteurParticipantsTest {
     }
 
     @ParameterizedTest
-    @MethodSource("fournirPathValides")
+    @MethodSource("fournirPathValidesDelimiter")
     void lirePath_format_a_valide_delimiteur_valide_RenvoieResultatLecture(Path pPath, String pDelimiter) throws IOException {
         // Arrange
         List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1", "MOCKNOM2", "MOCKNOM3");
@@ -189,8 +192,7 @@ public class LecteurParticipantsTest {
         );
     }
 
-
-    private static Stream<Arguments> fournirPathValides() {
+    private static Stream<Arguments> fournirPathValidesDelimiter() {
         return Stream.of(
                 Arguments.of(FORMAT_A_VALIDE, ";"),
                 Arguments.of(FORMAT_A_VALIDE_AVEC_TABULATION, "\t")
@@ -216,4 +218,41 @@ public class LecteurParticipantsTest {
                 .isExactlyInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[Fichier]");
     }
+
+    @ParameterizedTest
+    @MethodSource("FournirPathValidesEncodage")
+    void lirePath_format_valide_RenvoieEncodageValide(Path pPath, Charset pEncodage, String pDelimiter) throws IOException {
+        // Arrange
+        List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1", "MOCKNOM2", "MOCKNOM3");
+        // Act : on récupère le ResultatLecture retourné par lirePath
+        ResultatLecture resultat = new LecteurParticipants().lirePath(pPath);
+        // Assert :
+        assertAll(
+                () -> assertThat(resultat.encodage()).isEqualTo(pEncodage),
+                () -> assertThat(resultat.delimiter()).isEqualTo(pDelimiter),
+                () -> assertThat(resultat.listeParticipants())
+                        .extracting(Participant::nom)
+                        .containsExactlyElementsOf(listeParticipantsNomAttendus)
+        );
+    }
+
+    private static Stream<Arguments> FournirPathValidesEncodage() {
+        return Stream.of(
+                Arguments.of(FORMAT_A_VALIDE, StandardCharsets.UTF_8, ";"),
+                Arguments.of(FORMAT_A_VALIDE_AVEC_TABULATION, StandardCharsets.UTF_8, "\t"),
+                Arguments.of(FORMAT_B_VALIDE, Charset.forName("Windows-1252"), "\t")
+        );
+    }
+
+    @Test
+    void lirePath_format_inconnu_RenvoieLevelIllegalArgumentException() throws IOException {
+        // Arrange
+        Path path = FORMAT_ENCODAGE_INCONNU;
+        // Act : on récupère le ResultatLecture retourné par lirePath
+        // Act & Assert :
+        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path))
+                .isExactlyInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[Fichier]");
+    }
+
 }
