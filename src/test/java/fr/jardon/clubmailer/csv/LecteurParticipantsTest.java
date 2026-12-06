@@ -115,7 +115,7 @@ public class LecteurParticipantsTest {
     }
 
     @Test
-    void lirePath_Format_a_valide_avec_lignes_vides_renvoieNombreLignesFichier() throws IOException {
+    void lirePath_Format_a_valide_avec_lignes_vides_renvoieNombnreParticipant() throws IOException {
         // Arrange :
         Path path = FORMAT_A_VALIDE_AVEC_LIGNES_VIDES;
         int nombreLignesAttendue = 8;
