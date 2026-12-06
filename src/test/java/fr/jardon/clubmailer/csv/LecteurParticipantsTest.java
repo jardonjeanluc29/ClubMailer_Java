@@ -131,4 +131,22 @@ public class LecteurParticipantsTest {
                             .containsExactlyElementsOf(listeParticipantsAttendue)
         );
     }
+
+    @Test
+    void lirePath_Format_a_valide_entetes_repetees_renvoieNombnreParticipant() throws IOException {
+        // Arrange :
+        Path path = FORMAT_A_VALIDE_AVEC_ENTETES_REPETEES;
+        List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1",
+                "MOCKNOM2", "MOCKNOM3");
+        int nombreLignesAttendues = 6;
+        // Act :
+        ResultatLecture resultat = new LecteurParticipants().lirePath(path);
+        // Assert :
+        assertAll(
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendues),
+                () -> assertThat(resultat.listeParticipants())
+                        .extracting(Participant::nom).asList()
+                            .containsExactlyElementsOf(listeParticipantsNomAttendus)
+        );
+    }
 }
