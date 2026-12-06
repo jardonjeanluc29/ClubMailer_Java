@@ -10,10 +10,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
@@ -34,6 +31,25 @@ public class LecteurParticipants {
         }
     }
 
+    static String detecterSeparateur(Path pPath) throws IOException {
+        try (BufferedReader lecteur = Files.newBufferedReader(pPath)) {
+            String premiereLigne = lecteur.readLine();
+            String[] pointvirgule = premiereLigne.split(";");
+            int nomDeColonnes = Colonnes.COLONNE_MVP.size() - 1;
+
+            if (pointvirgule.length > nomDeColonnes) {
+                return ";";
+            }
+            ;
+            String[] tabulation = premiereLigne.split("\t");
+            if (tabulation.length > nomDeColonnes) {
+                return "\t";
+            }
+            ;
+            throw new IllegalArgumentException("[Fichier]Délimiteur inconnu.");
+        }
+    }
+
     public List<String> lireFichierCsv(Path pPathCsv) throws IOException {
         List<String> contenuCsv = new ArrayList<>();
         try (BufferedReader lecteur = detecterFichier(pPathCsv)) {
@@ -48,7 +64,8 @@ public class LecteurParticipants {
     public ResultatLecture lirePath(Path pPath) throws IOException {
         int lignesRetirees = 0;
         CSVFormat cfgLecteur = CSVFormat.Builder.create(CSVFormat.DEFAULT)
-                .setDelimiter(";")
+                // On appelle la méthode directement pour donnée la valeur du séparateur/ délimiteur
+                .setDelimiter(detecterSeparateur(pPath))
                 .setIgnoreEmptyLines(false)
                 .setHeader()
                 .setSkipHeaderRecord(true)
