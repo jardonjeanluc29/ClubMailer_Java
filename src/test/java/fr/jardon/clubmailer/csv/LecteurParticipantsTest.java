@@ -3,11 +3,15 @@ package fr.jardon.clubmailer.csv;
 import fr.jardon.clubmailer.participant.Participant;
 import fr.jardon.clubmailer.participant.Sexe;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static fr.jardon.clubmailer.csv.LectureFichierTest.*;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -91,7 +95,7 @@ public class LecteurParticipantsTest {
     }
 
     @Test
-    void lirePath_Format_a_valide_sans_valeur_mobile_renvoieResultatLecture() throws IOException {
+    void lirePath_Format_a_valide_sans_valeur_mobile_RenvoieResultatLecture() throws IOException {
         // Arrange :
         Path path = FORMAT_A_SANS_VALEUR_MOBILE;
         int nombreLignesAttendue = 3;
@@ -128,7 +132,7 @@ public class LecteurParticipantsTest {
                 () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendue),
                 () -> assertThat(resultat.listeParticipants())
                         .extracting(Participant::nom).asList()
-                            .containsExactlyElementsOf(listeParticipantsAttendue)
+                        .containsExactlyElementsOf(listeParticipantsAttendue)
         );
     }
 
@@ -146,7 +150,7 @@ public class LecteurParticipantsTest {
                 () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendues),
                 () -> assertThat(resultat.listeParticipants())
                         .extracting(Participant::nom).asList()
-                            .containsExactlyElementsOf(listeParticipantsNomAttendus)
+                        .containsExactlyElementsOf(listeParticipantsNomAttendus)
         );
     }
 
@@ -166,5 +170,50 @@ public class LecteurParticipantsTest {
                         .extracting(Participant::nom).asList()
                         .containsExactlyElementsOf(listeParticipantsNomAttendus)
         );
+    }
+
+    @ParameterizedTest
+    @MethodSource("fournirPathValides")
+    void lirePath_format_a_valide_delimiteur_valide_RenvoieResultatLecture(Path pPath, String pDelimiter) throws IOException {
+        // Arrange
+        List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1", "MOCKNOM2", "MOCKNOM3");
+        // Act : on récupère le ResultatLecture retourné par lirePath
+        ResultatLecture resultat = new LecteurParticipants().lirePath(pPath);
+        // Assert
+        assertAll(
+                () -> assertThat(resultat.delimiter()).isEqualTo(pDelimiter),
+                () -> assertThat(resultat.listeParticipants())
+                        .extracting(Participant::nom)
+                        .containsExactlyElementsOf(listeParticipantsNomAttendus),
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(3)
+        );
+    }
+
+
+    private static Stream<Arguments> fournirPathValides() {
+        return Stream.of(
+                Arguments.of(FORMAT_A_VALIDE, ";"),
+                Arguments.of(FORMAT_A_VALIDE_AVEC_TABULATION, "\t")
+        );
+    }
+
+    @Test
+    void lirePath_format_a_valide_delimiteur_invalide_RenvoieResultatLecture() throws IOException {
+        // Arrange :
+        Path path = FORMAT_A_VALIDE_AVEC_FAUX_DELIMITER_TIRET;
+        // Act & Assert :
+        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path))
+                .isExactlyInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[Fichier]");
+    }
+
+    @Test
+    void lirePath_format_vide_RenvoieLevelIllegalArgumentException() throws IOException {
+        // Arrange :
+        Path path = FORMAT_VIDE;
+        // Act & Assert :
+        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path))
+                .isExactlyInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[Fichier]");
     }
 }
