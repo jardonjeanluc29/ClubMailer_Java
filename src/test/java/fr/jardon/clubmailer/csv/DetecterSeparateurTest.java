@@ -3,7 +3,6 @@ package fr.jardon.clubmailer.csv;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 
 import static fr.jardon.clubmailer.csv.LectureFichierTest.*;
