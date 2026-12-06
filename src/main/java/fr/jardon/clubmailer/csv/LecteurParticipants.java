@@ -58,24 +58,24 @@ public class LecteurParticipants {
         try (BufferedReader lecteurfichier = detecterFichier(pPath)) {
             try (CSVParser lecteurCsv = CSVParser.parse(lecteurfichier, cfgLecteur)) {
                 // Detecter Headers MVP Manquant :
-                Map<String, Integer> headers= lecteurCsv.getHeaderMap();
+                Map<String, Integer> headers = lecteurCsv.getHeaderMap();
                 VerificateurHeader verificateurHeader = new VerificateurHeader(headers);
-                verificateurHeader.headersBuilder();
+                    Map<Colonnes, String> headersConformes = verificateurHeader.headersBuilder();
 
                 List<Participant> listeParticipants = new ArrayList<Participant>();
                 for (CSVRecord record : lecteurCsv) {
                     listeParticipants.add(new Participant(
-                            record.get(Colonnes.DATE.name()),
-                            record.get(Colonnes.EPREUVE.name()),
-                            record.get(Colonnes.BONNET.name()),
-                            record.get(Colonnes.NOM.name()),
-                            record.get(Colonnes.PRENOM.name()),
-                            record.get(Colonnes.EMAIL.name()),
-                            Sexe.sexeDepuisTexte(record.get(Colonnes.SEXE.name())),
-                            record.get(Colonnes.DATE_NAISSANCE.name()),
-                            record.get(Colonnes.MOBILE.name()),
-                            record.get(Colonnes.LICENCE.name()),
-                            record.get(Colonnes.CLUB.name())
+                            lireCaseRecord(record, headersConformes, Colonnes.DATE),
+                            lireCaseRecord(record, headersConformes, Colonnes.EPREUVE),
+                            lireCaseRecord(record, headersConformes, Colonnes.BONNET),
+                            lireCaseRecord(record, headersConformes, Colonnes.NOM),
+                            lireCaseRecord(record, headersConformes, Colonnes.PRENOM),
+                            lireCaseRecord(record, headersConformes, Colonnes.EMAIL),
+                            Sexe.sexeDepuisTexte(lireCaseRecord(record, headersConformes, Colonnes.SEXE)),
+                            lireCaseRecord(record, headersConformes, Colonnes.DATE_NAISSANCE),
+                            lireCaseRecord(record, headersConformes, Colonnes.MOBILE),
+                            lireCaseRecord(record, headersConformes, Colonnes.LICENCE),
+                            lireCaseRecord(record, headersConformes, Colonnes.CLUB)
                     ));
                 }
                 int nombreDeLignesFichierBrut = listeParticipants.size();
