@@ -61,14 +61,21 @@ public class LecteurParticipants {
                 // Detecter Headers MVP Manquant :
                 Map<String, Integer> headers = lecteurCsv.getHeaderMap();
                 VerificateurHeader verificateurHeader = new VerificateurHeader(headers);
-                    Map<Colonnes, String> headersConformes = verificateurHeader.headersBuilder();
+                Map<Colonnes, String> headersConformes = verificateurHeader.headersBuilder();
 
                 List<Participant> listeParticipants = new ArrayList<Participant>();
                 for (CSVRecord record : lecteurCsv) {
+                    // Suppression lignes vides
                     if (ligneEstVide(record)) {
                         lignesRetirees++;
                         continue;
                     }
+                    // Suppression lignes d'entêtes répétées
+                    if (ligneEnteteRepetee(headersConformes, record)) {
+                        lignesRetirees++;
+                        continue;
+                    }
+
                     listeParticipants.add(new Participant(
                             lireCaseRecord(record, headersConformes, Colonnes.DATE),
                             lireCaseRecord(record, headersConformes, Colonnes.EPREUVE),
@@ -114,5 +121,18 @@ public class LecteurParticipants {
             }
         }
         return true;
+    }
+
+    static boolean ligneEnteteRepetee(Map<Colonnes, String> pMapHeaderFichierSource, CSVRecord pLigneRecord) {
+        List<String> ligneEntete = new ArrayList<>();
+        for (String caseRecord : pLigneRecord) {
+            if (pMapHeaderFichierSource.containsValue(caseRecord)) {
+                ligneEntete.add(caseRecord);
+            }
+        }
+        if (ligneEntete.containsAll(pMapHeaderFichierSource.values())) {
+            return true;
+        }
+        return false;
     }
 }
