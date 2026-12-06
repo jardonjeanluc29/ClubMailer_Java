@@ -3,11 +3,13 @@ package fr.jardon.clubmailer.csv;
 import fr.jardon.clubmailer.participant.Participant;
 import fr.jardon.clubmailer.participant.Sexe;
 import org.junit.jupiter.api.Test;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import static fr.jardon.clubmailer.csv.LectureFichierTest.*;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -67,15 +69,17 @@ public class LecteurParticipantsTest {
         assertAll(
                 () -> assertThat(resultatLecture.listeParticipants()).isEqualTo(listeParticipantsAttendue),
                 () -> assertThat(resultatLecture.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendue),
-                () -> assertThat(resultatLecture.listeParticipants()).extracting(p -> p).asList().containsAll(listeParticipantsAttendue)
+                // Le "asList()" permet d'acceder aux assert de List
+                () -> assertThat(resultatLecture.listeParticipants()).extracting(p -> p).asList().containsAll(listeParticipantsAttendue),
+                () -> assertThat(resultatLecture.listeParticipants().stream().map(Participant::mobile)).containsNull()
         );
     }
 
 
     @Test
-    void  lirePath_FormatASanSLicence_RenvoieIllegalArgumentException() {
+    void lirePath_FormatASanSLicence_RenvoieIllegalArgumentException() {
         // Arrange :
-        Path pathCsvSansLicence = LectureFichierTest.FORMAT_A_SANS_LICENCE;
+        Path pathCsvSansLicence = FORMAT_A_SANS_LICENCE;
         String headerAttendu = Colonnes.LICENCE.name();
         // Act & Assert :
         LecteurParticipants lecteurParticipant = new LecteurParticipants();
@@ -84,5 +88,39 @@ public class LecteurParticipantsTest {
                 .hasMessageContaining("headers est manquant")
                 .hasMessageContaining(headerAttendu);
 
+    }
+
+    @Test
+    void lirePath_Format_a_sans_date_de_naissance_valeur_mobile_renvoieResultatLectureAvecCaseNull() throws IOException {
+        // Arrange :
+        Path path = FORMAT_A_SANS_DATE_NAISSANCE;
+        int nombreLignesAttendue = 3;
+        // Act :
+        ResultatLecture resultat = new LecteurParticipants().lirePath(path);
+        // Assert :
+        assertThat(resultat.listeParticipants()).hasSize(nombreLignesAttendue)
+                .extracting(Participant::dateDeNaissance).containsOnlyNulls();
+    }
+
+    @Test
+    void lirePath_Format_a_valide_sans_valeur_mobile_renvoieResultatLecture() throws IOException {
+        // Arrange :
+        Path path = FORMAT_A_SANS_VALEUR_MOBILE;
+        int nombreLignesAttendue = 3;
+        // Act :
+        ResultatLecture resultat = new LecteurParticipants().lirePath(path);
+        // Assert :
+        assertThat(resultat.listeParticipants()).hasSize(nombreLignesAttendue)
+                .extracting(Participant::mobile).containsOnlyNulls();
+    }
+
+    @Test
+    void lirePath_Format_a_sans_licence_renvoieIllegalArgumentException() {
+        // Arrange :
+        Path path = FORMAT_A_SANS_LICENCE;
+        // Assert :
+        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path)).isExactlyInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("headers est manquant")
+                .hasMessageContaining(Colonnes.LICENCE.name());
     }
 }
