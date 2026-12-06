@@ -22,7 +22,7 @@ public class LectureFichierTest {
     static final Path FICHIER_INEXISTANT = Path.of("src", "test", "resources", "fixtures", "aucun.csv");
     static final Path FORMAT_A_SANS_VALEUR_MOBILE = Path.of("src", "test", "resources", "fixtures", "format_a_valide_sans_valeur_mobile.csv");
     static final Path FORMAT_A_VALIDE_AVEC_LIGNES_VIDES = Path.of("src", "test", "resources", "fixtures", "format_a_valide_avec_lignes_vides__blanc_et_separateur_only.csv");
-
+    static final Path FORMAT_A_VALIDE_AVEC_ENTETES_REPETEES = Path.of("src", "test", "resources", "fixtures", "format_a_valide_avec_entetes_repetees.csv");
 
     @Test
     void readAllLines_formatAValide_renvoieQuatreLignesAvecBom() throws IOException {
