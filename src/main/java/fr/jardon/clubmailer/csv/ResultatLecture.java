@@ -2,11 +2,13 @@ package fr.jardon.clubmailer.csv;
 
 import fr.jardon.clubmailer.participant.Participant;
 
+import java.nio.charset.Charset;
 import java.util.List;
 
 public record ResultatLecture (
         List<Participant> listeParticipants,
         int lignesTotalesFichierBrut,
+        Charset encodage,
         String delimiter
 
 ){
