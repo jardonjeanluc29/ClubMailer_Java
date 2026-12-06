@@ -14,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class LectureFichierTest {
 
     static final Path FORMAT_A_VALIDE = Path.of("src", "test", "resources", "fixtures", "format_a_valide.csv");
+    static final Path FORMAT_A_SANS_DATE_NAISSANCE = Path.of("src", "test", "resources", "fixtures", "format_a_sans_date_naissance.csv");
     static final Path FORMAT_A_SANS_LICENCE = Path.of("src", "test", "resources", "fixtures", "format_a_sans_licence.csv");
     static final Path FORMAT_B_ENTETES_REPETEES = Path.of("src", "test", "resources", "fixtures", "format_b_entetes_repetes.csv");
     static final Path FORMAT_B_VALIDE = Path.of("src", "test", "resources", "fixtures", "format_b_valide.csv");
