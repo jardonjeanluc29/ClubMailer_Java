@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 public class LecteurParticipantsTest {
 
     @Test
-    public void lirePath_fichierCSV_renvoieResultatLecture() throws IOException {
+    void lirePath_fichierCSV_renvoieResultatLecture() throws IOException {
         // Arrange :
         Path path = LectureFichierTest.FORMAT_A_VALIDE;
         List<Participant> listeParticipantsAttendue = new ArrayList<Participant>(List.of(
@@ -41,7 +41,7 @@ public class LecteurParticipantsTest {
                         "bruno.mock2@example.com",
                         Sexe.H,
                         "02/02/2001",
-                        "",
+                        null,
                         "0000002",
                         "CLUB MOCK"
                 ),
@@ -76,7 +76,7 @@ public class LecteurParticipantsTest {
     void  lirePath_FormatASanSLicence_RenvoieIllegalArgumentException() {
         // Arrange :
         Path pathCsvSansLicence = LectureFichierTest.FORMAT_A_SANS_LICENCE;
-        String headerAttendu = LecteurParticipants.LICENCE_COLONNE;
+        String headerAttendu = Colonnes.LICENCE.name();
         // Act & Assert :
         LecteurParticipants lecteurParticipant = new LecteurParticipants();
         assertThatThrownBy(() -> lecteurParticipant.lirePath(pathCsvSansLicence))
