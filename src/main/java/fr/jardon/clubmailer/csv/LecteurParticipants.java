@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -124,13 +125,17 @@ public class LecteurParticipants {
     }
 
     static boolean ligneEnteteRepetee(Map<Colonnes, String> pMapHeaderFichierSource, CSVRecord pLigneRecord) {
-        List<String> ligneEntete = new ArrayList<>();
+        List<String> ligneEnteteFichier = pMapHeaderFichierSource.values()
+                .stream()
+                .map(libelleRecordFichier -> libelleRecordFichier.toLowerCase(Locale.ROOT))
+                .toList();
+        List<String> ligneEnteteRecuperee = new ArrayList<>();
         for (String caseRecord : pLigneRecord) {
-            if (pMapHeaderFichierSource.containsValue(caseRecord)) {
-                ligneEntete.add(caseRecord);
+            if (ligneEnteteFichier.contains(caseRecord.toLowerCase(Locale.ROOT))) {
+                ligneEnteteRecuperee.add(caseRecord.toLowerCase(Locale.ROOT));
             }
         }
-        if (ligneEntete.containsAll(pMapHeaderFichierSource.values())) {
+        if (ligneEnteteRecuperee.containsAll(ligneEnteteFichier)) {
             return true;
         }
         return false;
