@@ -8,6 +8,8 @@ import org.apache.commons.csv.CSVRecord;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -16,23 +18,35 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 public class LecteurParticipants {
 
-    private BufferedReader detecterFichier(Path pPath) throws IOException {
+    private BufferedReader lecteurBuilder(Path pPath, Charset pEncodage) throws IOException {
         try {
-            BufferedReader lecteur = Files.newBufferedReader(pPath, UTF_8);
-            // Gestion du BOM UTF-8 qui décale la Lecture si il existe
+            BufferedReader lecteur = Files.newBufferedReader(pPath, pEncodage);
             lecteur.mark(1); // On lui dis de mémoriser cette position
             if (lecteur.read() != 0xFEFF) {
                 lecteur.reset();
             } // Si c'est pas un BOM UTF-8, on le ramène à sa position de départ, tout est ok.
-
             return lecteur;
         } catch (IOException ioEx) {
             throw new IOException("[Fichier]Lecture impossible : " + pPath, ioEx);
         }
     }
 
-    static String detecterSeparateur(Path pPath) throws IOException {
-        try (BufferedReader lecteur = Files.newBufferedReader(pPath)) {
+    static Charset detecterEncodage(Path pPath) throws IOException {
+        CharsetDecoder decoderUtf8 = UTF_8.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT);
+        try (InputStreamReader lecteur = new InputStreamReader(Files.newInputStream(pPath), decoderUtf8)) {
+            lecteur.readAllLines();
+            return StandardCharsets.UTF_8;
+        } catch (CharacterCodingException charEx) {
+            return Charset.forName("Windows-1252");
+        } catch (IOException ioEx) {
+            throw new IOException("[Fichier]Lecture impossible : " + pPath, ioEx);
+        }
+    }
+
+    static String detecterSeparateur(Path pPath, Charset pEncodage) throws IOException {
+        try (BufferedReader lecteur = Files.newBufferedReader(pPath, pEncodage)) {
             String premiereLigne = lecteur.readLine();
             if (premiereLigne == null) {
                 throw new IllegalArgumentException("[Fichier] Impossible de lire le fichier : fichier vide");
@@ -53,7 +67,8 @@ public class LecteurParticipants {
 
     public List<String> lireFichierCsv(Path pPathCsv) throws IOException {
         List<String> contenuCsv = new ArrayList<>();
-        try (BufferedReader lecteur = detecterFichier(pPathCsv)) {
+        Charset encodage = detecterEncodage(pPathCsv);                           // ← ligne AJOUTÉE
+        try (BufferedReader lecteur = lecteurBuilder(pPathCsv, encodage)) {
             String ligne;
             while ((ligne = lecteur.readLine()) != null) {
                 contenuCsv.add(ligne);
@@ -64,19 +79,20 @@ public class LecteurParticipants {
 
     public ResultatLecture lirePath(Path pPath) throws IOException {
         int lignesRetirees = 0;
-        String delimiter = detecterSeparateur(pPath);
-        CSVFormat cfgLecteur = CSVFormat.Builder.create(CSVFormat.DEFAULT)
-                // On appelle la méthode directement pour donnée la valeur du séparateur/ délimiteur
-                .setDelimiter(delimiter)
-                .setIgnoreEmptyLines(false)
-                .setHeader()
-                .setSkipHeaderRecord(true)
-                .setTrim(true)
-                .setIgnoreHeaderCase(true)
-                .setAllowMissingColumnNames(true)
-                .get();
 
-        try (BufferedReader lecteurfichier = detecterFichier(pPath)) {
+        Charset encodage = detecterEncodage(pPath);
+        try (BufferedReader lecteurfichier = lecteurBuilder(pPath, encodage)) {
+            String delimiter = detecterSeparateur(pPath, encodage);
+            CSVFormat cfgLecteur = CSVFormat.Builder.create(CSVFormat.DEFAULT)
+                    // On appelle la méthode directement pour donnée la valeur du séparateur/ délimiteur
+                    .setDelimiter(delimiter)
+                    .setIgnoreEmptyLines(false)
+                    .setHeader()
+                    .setSkipHeaderRecord(true)
+                    .setTrim(true)
+                    .setIgnoreHeaderCase(true)
+                    .setAllowMissingColumnNames(true)
+                    .get();
             try (CSVParser lecteurCsv = CSVParser.parse(lecteurfichier, cfgLecteur)) {
                 // Detecter Headers MVP Manquant :
                 Map<String, Integer> headers = lecteurCsv.getHeaderMap();
@@ -111,7 +127,7 @@ public class LecteurParticipants {
                     ));
                 }
                 int nombreDeLignesFichierBrut = listeParticipants.size() + lignesRetirees;
-                ResultatLecture resultatLecture = new ResultatLecture(listeParticipants, nombreDeLignesFichierBrut, delimiter);
+                ResultatLecture resultatLecture = new ResultatLecture(listeParticipants, nombreDeLignesFichierBrut, encodage, delimiter);
                 return resultatLecture;
             }
         }
