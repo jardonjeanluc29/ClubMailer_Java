@@ -45,9 +45,10 @@ public class LecteurParticipants {
     }
 
     public ResultatLecture lirePath(Path pPath) throws IOException {
+        int lignesRetirees = 0;
         CSVFormat cfgLecteur = CSVFormat.Builder.create(CSVFormat.DEFAULT)
                 .setDelimiter(";")
-                .setIgnoreEmptyLines(true)
+                .setIgnoreEmptyLines(false)
                 .setHeader()
                 .setSkipHeaderRecord(true)
                 .setTrim(true)
@@ -64,6 +65,10 @@ public class LecteurParticipants {
 
                 List<Participant> listeParticipants = new ArrayList<Participant>();
                 for (CSVRecord record : lecteurCsv) {
+                    if (ligneEstVide(record)) {
+                        lignesRetirees++;
+                        continue;
+                    }
                     listeParticipants.add(new Participant(
                             lireCaseRecord(record, headersConformes, Colonnes.DATE),
                             lireCaseRecord(record, headersConformes, Colonnes.EPREUVE),
@@ -78,7 +83,7 @@ public class LecteurParticipants {
                             lireCaseRecord(record, headersConformes, Colonnes.CLUB)
                     ));
                 }
-                int nombreDeLignesFichierBrut = listeParticipants.size();
+                int nombreDeLignesFichierBrut = listeParticipants.size() + lignesRetirees;
                 ResultatLecture resultatLecture = new ResultatLecture(listeParticipants, nombreDeLignesFichierBrut);
                 return resultatLecture;
             }
@@ -100,5 +105,14 @@ public class LecteurParticipants {
             }
         }
         return null;
+    }
+
+    static boolean ligneEstVide(CSVRecord pLigneRecord) {
+        for (String caseRecord : pLigneRecord) {
+            if (caseRecord != null && !caseRecord.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 }
