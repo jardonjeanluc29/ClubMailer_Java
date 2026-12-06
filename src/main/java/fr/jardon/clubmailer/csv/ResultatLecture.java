@@ -6,7 +6,8 @@ import java.util.List;
 
 public record ResultatLecture (
         List<Participant> listeParticipants,
-        int lignesTotalesFichierBrut
+        int lignesTotalesFichierBrut,
+        String delimiter
 
 ){
     // Constructeur Compact : Rend Immuable/Final car meme si la List ne vient pas d'un ToList() elle peut être modifiable.
