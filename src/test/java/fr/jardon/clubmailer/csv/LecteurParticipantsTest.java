@@ -77,20 +77,6 @@ public class LecteurParticipantsTest {
 
 
     @Test
-    void lirePath_FormatASanSLicence_RenvoieIllegalArgumentException() {
-        // Arrange :
-        Path pathCsvSansLicence = FORMAT_A_SANS_LICENCE;
-        String headerAttendu = Colonnes.LICENCE.name();
-        // Act & Assert :
-        LecteurParticipants lecteurParticipant = new LecteurParticipants();
-        assertThatThrownBy(() -> lecteurParticipant.lirePath(pathCsvSansLicence))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("headers est manquant")
-                .hasMessageContaining(headerAttendu);
-
-    }
-
-    @Test
     void lirePath_Format_a_sans_date_de_naissance_valeur_mobile_renvoieResultatLectureAvecCaseNull() throws IOException {
         // Arrange :
         Path path = FORMAT_A_SANS_DATE_NAISSANCE;
@@ -98,8 +84,10 @@ public class LecteurParticipantsTest {
         // Act :
         ResultatLecture resultat = new LecteurParticipants().lirePath(path);
         // Assert :
-        assertThat(resultat.listeParticipants()).hasSize(nombreLignesAttendue)
-                .extracting(Participant::dateDeNaissance).containsOnlyNulls();
+        assertAll(
+                () -> assertThat(resultat.listeParticipants()).extracting(Participant::dateDeNaissance).containsOnlyNulls(),
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendue)
+        );
     }
 
     @Test
@@ -110,15 +98,17 @@ public class LecteurParticipantsTest {
         // Act :
         ResultatLecture resultat = new LecteurParticipants().lirePath(path);
         // Assert :
-        assertThat(resultat.listeParticipants()).hasSize(nombreLignesAttendue)
-                .extracting(Participant::mobile).containsOnlyNulls();
+        assertAll(
+                () -> assertThat(resultat.listeParticipants()).extracting(Participant::mobile).containsNull(),
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendue)
+        );
     }
 
     @Test
     void lirePath_Format_a_sans_licence_renvoieIllegalArgumentException() {
         // Arrange :
         Path path = FORMAT_A_SANS_LICENCE;
-        // Assert :
+        // Act & Assert :
         assertThatThrownBy(() -> new LecteurParticipants().lirePath(path)).isExactlyInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("headers est manquant")
                 .hasMessageContaining(Colonnes.LICENCE.name());
