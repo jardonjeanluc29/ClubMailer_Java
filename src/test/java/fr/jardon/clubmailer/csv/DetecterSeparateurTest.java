@@ -3,6 +3,7 @@ package fr.jardon.clubmailer.csv;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 
 import static fr.jardon.clubmailer.csv.LectureFichierTest.*;
@@ -17,7 +18,7 @@ public class DetecterSeparateurTest {
         Path path = FORMAT_A_VALIDE;
         String delimiteurAttendu = ";";
         // Act :
-        String  resultat = LecteurParticipants.detecterSeparateur(path);
+        String  resultat = LecteurParticipants.detecterSeparateur(path, StandardCharsets.UTF_8);
         // Assert :
         assertThat(resultat).isEqualTo(delimiteurAttendu);
     }
@@ -28,7 +29,7 @@ public class DetecterSeparateurTest {
         Path path = FORMAT_A_VALIDE_AVEC_TABULATION;
         String delimiteurAttendu = "\t";
         // Act :
-        String  resultat = LecteurParticipants.detecterSeparateur(path);
+        String  resultat = LecteurParticipants.detecterSeparateur(path, StandardCharsets.UTF_8);
         // Assert :
         assertThat(resultat).isEqualTo(delimiteurAttendu);
     }
@@ -38,7 +39,7 @@ public class DetecterSeparateurTest {
         // Arrange :
         Path path = FORMAT_A_VALIDE_AVEC_FAUX_DELIMITER_TIRET;
         // Act & Assert:
-        assertThatThrownBy(() -> LecteurParticipants.detecterSeparateur(path))
+        assertThatThrownBy(() -> LecteurParticipants.detecterSeparateur(path, StandardCharsets.UTF_8))
                 .isExactlyInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[Fichier]");
     }
