@@ -90,7 +90,7 @@ public class LecteurParticipants {
         contenu.stream().forEach(System.out::println);
     }
 
-    private String lireCaseRecord(CSVRecord pLigneRecord, Map<Colonnes, String> pMapHeaders, Colonnes pConstanteColonne) {
+    static String lireCaseRecord(CSVRecord pLigneRecord, Map<Colonnes, String> pMapHeaders, Colonnes pConstanteColonne) {
         // Ici j'interroge le dictionnaire pour trouver une ligne de la map
         String nomColonne = pMapHeaders.get(pConstanteColonne);
         if (nomColonne != null && pLigneRecord.isMapped(nomColonne)) {

@@ -1,11 +1,5 @@
 package fr.jardon.clubmailer.csv;
 
-import fr.jardon.clubmailer.participant.Sexe;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;

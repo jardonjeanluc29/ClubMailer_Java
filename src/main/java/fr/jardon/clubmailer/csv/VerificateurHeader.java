@@ -1,6 +1,5 @@
 package fr.jardon.clubmailer.csv;
 
-import javax.swing.text.html.Option;
 import java.util.*;
 
 public class VerificateurHeader {
