@@ -26,6 +26,7 @@ public class LectureFichierTest {
     static final Path FORMAT_A_VALIDE_AVEC_ENTETES_REPETEES_FAUSSE_VALEUR_NOM = Path.of("src", "test", "resources", "fixtures", "format_a_valide_avec_entetes_repetees_avec_fausses_valeurs_nom.csv");
     static final Path FORMAT_A_VALIDE_AVEC_TABULATION = Path.of("src", "test", "resources", "fixtures", "format_a_valide_avec_tabulation.csv");
     static final Path FORMAT_A_VALIDE_AVEC_FAUX_DELIMITER_TIRET = Path.of("src", "test", "resources", "fixtures", "format_a_valide_faux_delimiteur_tiret.csv");
+    static final Path FORMAT_VIDE = Path.of("src", "test", "resources", "fixtures", "format_vide.csv");
 
 
     @Test
