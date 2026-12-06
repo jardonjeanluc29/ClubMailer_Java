@@ -20,6 +20,8 @@ public class LectureFichierTest {
     static final Path FORMAT_B_VALIDE = Path.of("src", "test", "resources", "fixtures", "format_b_valide.csv");
     static final Path FORMAT_INCONNU_VIRGULE = Path.of("src", "test", "resources", "fixtures", "format_inconnu_virgule.csv");
     static final Path FICHIER_INEXISTANT = Path.of("src", "test", "resources", "fixtures", "aucun.csv");
+    static final Path FORMAT_A_SANS_VALEUR_MOBILE = Path.of("src", "test", "resources", "fixtures", "format_a_valide_sans_valeur_mobile.csv");
+
 
     @Test
     void readAllLines_formatAValide_renvoieQuatreLignesAvecBom() throws IOException {
