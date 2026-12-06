@@ -34,18 +34,19 @@ public class LecteurParticipants {
     static String detecterSeparateur(Path pPath) throws IOException {
         try (BufferedReader lecteur = Files.newBufferedReader(pPath)) {
             String premiereLigne = lecteur.readLine();
+            if (premiereLigne == null) {
+                throw new IllegalArgumentException("[Fichier] Impossible de lire le fichier : fichier vide");
+            }
             String[] pointvirgule = premiereLigne.split(";");
-            int nomDeColonnes = Colonnes.COLONNE_MVP.size() - 1;
+            int nomDeColonnesMinimum = 4;
 
-            if (pointvirgule.length > nomDeColonnes) {
+            if (pointvirgule.length > nomDeColonnesMinimum) {
                 return ";";
             }
-            ;
             String[] tabulation = premiereLigne.split("\t");
-            if (tabulation.length > nomDeColonnes) {
+            if (tabulation.length > nomDeColonnesMinimum) {
                 return "\t";
             }
-            ;
             throw new IllegalArgumentException("[Fichier]Délimiteur inconnu.");
         }
     }
@@ -63,9 +64,10 @@ public class LecteurParticipants {
 
     public ResultatLecture lirePath(Path pPath) throws IOException {
         int lignesRetirees = 0;
+        String delimiter = detecterSeparateur(pPath);
         CSVFormat cfgLecteur = CSVFormat.Builder.create(CSVFormat.DEFAULT)
                 // On appelle la méthode directement pour donnée la valeur du séparateur/ délimiteur
-                .setDelimiter(detecterSeparateur(pPath))
+                .setDelimiter(delimiter)
                 .setIgnoreEmptyLines(false)
                 .setHeader()
                 .setSkipHeaderRecord(true)
@@ -109,7 +111,7 @@ public class LecteurParticipants {
                     ));
                 }
                 int nombreDeLignesFichierBrut = listeParticipants.size() + lignesRetirees;
-                ResultatLecture resultatLecture = new ResultatLecture(listeParticipants, nombreDeLignesFichierBrut);
+                ResultatLecture resultatLecture = new ResultatLecture(listeParticipants, nombreDeLignesFichierBrut, delimiter);
                 return resultatLecture;
             }
         }
