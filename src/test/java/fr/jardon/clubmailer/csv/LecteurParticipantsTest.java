@@ -113,4 +113,22 @@ public class LecteurParticipantsTest {
                 .hasMessageContaining("headers est manquant")
                 .hasMessageContaining(Colonnes.LICENCE.name());
     }
+
+    @Test
+    void lirePath_Format_a_valide_avec_lignes_vides_renvoieNombreLignesFichier() throws IOException {
+        // Arrange :
+        Path path = FORMAT_A_VALIDE_AVEC_LIGNES_VIDES;
+        int nombreLignesAttendue = 8;
+        List<String> listeParticipantsAttendue = List.of("MOCKNOM1",
+                "MOCKNOM2", "MOCKNOM3");
+        // Act :
+        ResultatLecture resultat = new LecteurParticipants().lirePath(path);
+        // Assert :
+        assertAll(
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendue),
+                () -> assertThat(resultat.listeParticipants())
+                        .extracting(Participant::nom).asList()
+                            .containsExactlyElementsOf(listeParticipantsAttendue)
+        );
+    }
 }
