@@ -35,7 +35,7 @@ public class DetecterSeparateurTest {
     }
 
     @Test
-    void detecterSeparateur_format_a_valide_avec_faux_delimiteur_tiret_renvoieLevelIllegalArgumentException() throws IOException {
+    void detecterSeparateur_format_a_valide_avec_faux_delimiteur_tiret_renvoieLevelOfIllegalArgumentException() throws IOException {
         // Arrange :
         Path path = FORMAT_A_VALIDE_AVEC_FAUX_DELIMITER_TIRET;
         // Act & Assert:
