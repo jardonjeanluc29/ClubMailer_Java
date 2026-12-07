@@ -17,7 +17,7 @@ import java.util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 public class LecteurParticipants {
-    private static final int nombreColonnesAuDessusDe = 4;
+    private static final int NOMBRE_COLONNES_AU_DESSUS_DE = 4;
 
     private BufferedReader lecteurBuilder(Path pPath, Charset pEncodage) throws IOException {
         try {
@@ -54,11 +54,11 @@ public class LecteurParticipants {
             }
             String[] pointvirgule = premiereLigne.split(";");
 
-            if (pointvirgule.length > nombreColonnesAuDessusDe) {
+            if (pointvirgule.length > NOMBRE_COLONNES_AU_DESSUS_DE) {
                 return ";";
             }
             String[] tabulation = premiereLigne.split("\t");
-            if (tabulation.length > nombreColonnesAuDessusDe) {
+            if (tabulation.length > NOMBRE_COLONNES_AU_DESSUS_DE) {
                 return "\t";
             }
             throw new IllegalArgumentException("[Fichier]Délimiteur inconnu.");
