@@ -29,6 +29,6 @@ public class VerificationEmail {
     }
 
     private boolean validationEmailConstraint(Participant pParticipant) {
-        return validateur.validateProperty(pParticipant, "email").isEmpty(); // set retourné == 0 || .isEmpty()
+        return validateur.validateProperty(pParticipant, "email").isEmpty(); // set d'erreurs retourné == 0 || .isEmpty()
     }
 }
