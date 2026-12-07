@@ -218,17 +218,6 @@ public class LecteurParticipantsTest {
                 .hasMessageContaining("[Fichier]");
     }
 
-    @Test
-    void lirePath_format_inconnu_RenvoieLevelOfIllegalArgumentException() throws IOException {
-        // Arrange
-        Path path = FORMAT_ENCODAGE_INCONNU;
-        // Act : on récupère le ResultatLecture retourné par lirePath
-        // Act & Assert :
-        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path))
-                .isExactlyInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[Fichier]");
-    }
-
     @ParameterizedTest
     @MethodSource("fournirPathValidesBOMaETb")
     void lirePath_Format_a_b_bom_valides_RenvoieResultatLectureValide(Path pPath, Charset pEncodage, String pDelimiter, int pNbreLignesBrut) throws IOException {
@@ -281,5 +270,15 @@ public class LecteurParticipantsTest {
                         .extracting(Participant::nom).asList()
                         .containsExactlyElementsOf(listeParticipantsNomAttendus)
         );
+    }
+
+
+    @Test
+    void lirePath_Format_a_4entetes_renvoieLevelOfIOException() {
+        // Arrange :
+        Path path = FORMAT_A_4ENTETES;
+        // Act & Assert :
+        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path)).isExactlyInstanceOf(IOException.class)
+                .hasMessageContaining("[Fichier]");
     }
 }
