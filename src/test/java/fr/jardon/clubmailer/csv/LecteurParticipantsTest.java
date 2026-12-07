@@ -5,7 +5,6 @@ import fr.jardon.clubmailer.participant.Sexe;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
@@ -122,7 +121,7 @@ public class LecteurParticipantsTest {
     }
 
     @Test
-    void lirePath_Format_a_valide_avec_lignes_vides_renvoieNombnreParticipant() throws IOException {
+    void lirePath_Format_a_valide_avec_lignes_vides_renvoieNombreParticipants() throws IOException {
         // Arrange :
         Path path = FORMAT_A_VALIDE_AVEC_LIGNES_VIDES;
         int nombreLignesAttendue = 8;
@@ -140,7 +139,7 @@ public class LecteurParticipantsTest {
     }
 
     @Test
-    void lirePath_Format_a_valide_entetes_repetees_renvoieNombnreParticipant() throws IOException {
+    void lirePath_Format_a_valide_entetes_repetees_renvoieNombreParticipants() throws IOException {
         // Arrange :
         Path path = FORMAT_A_VALIDE_AVEC_ENTETES_REPETEES;
         List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1",
@@ -158,7 +157,7 @@ public class LecteurParticipantsTest {
     }
 
     @Test
-    void lirePath_Format_a_valide_entetes_repetees_avec_fausse_valeur_nom_renvoieNombnreParticipant() throws IOException {
+    void lirePath_Format_a_valide_entetes_repetees_avec_fausses_valeurs_nom_renvoieNombreParticipants() throws IOException {
         // Arrange :
         Path path = FORMAT_A_VALIDE_AVEC_ENTETES_REPETEES_FAUSSE_VALEUR_NOM;
         List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1",
@@ -210,7 +209,7 @@ public class LecteurParticipantsTest {
     }
 
     @Test
-    void lirePath_format_vide_RenvoieLevelIllegalArgumentException() throws IOException {
+    void lirePath_format_vide_RenvoieLevelOfIllegalArgumentException() throws IOException {
         // Arrange :
         Path path = FORMAT_VIDE;
         // Act & Assert :
@@ -219,33 +218,8 @@ public class LecteurParticipantsTest {
                 .hasMessageContaining("[Fichier]");
     }
 
-    @ParameterizedTest
-    @MethodSource("FournirPathValidesEncodage")
-    void lirePath_format_valide_RenvoieEncodageValide(Path pPath, Charset pEncodage, String pDelimiter) throws IOException {
-        // Arrange
-        List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1", "MOCKNOM2", "MOCKNOM3");
-        // Act : on récupère le ResultatLecture retourné par lirePath
-        ResultatLecture resultat = new LecteurParticipants().lirePath(pPath);
-        // Assert :
-        assertAll(
-                () -> assertThat(resultat.encodage()).isEqualTo(pEncodage),
-                () -> assertThat(resultat.delimiter()).isEqualTo(pDelimiter),
-                () -> assertThat(resultat.listeParticipants())
-                        .extracting(Participant::nom)
-                        .containsExactlyElementsOf(listeParticipantsNomAttendus)
-        );
-    }
-
-    private static Stream<Arguments> FournirPathValidesEncodage() {
-        return Stream.of(
-                Arguments.of(FORMAT_A_VALIDE, StandardCharsets.UTF_8, ";"),
-                Arguments.of(FORMAT_A_VALIDE_AVEC_TABULATION, StandardCharsets.UTF_8, "\t"),
-                Arguments.of(FORMAT_B_VALIDE, Charset.forName("Windows-1252"), "\t")
-        );
-    }
-
     @Test
-    void lirePath_format_inconnu_RenvoieLevelIllegalArgumentException() throws IOException {
+    void lirePath_format_inconnu_RenvoieLevelOfIllegalArgumentException() throws IOException {
         // Arrange
         Path path = FORMAT_ENCODAGE_INCONNU;
         // Act : on récupère le ResultatLecture retourné par lirePath
@@ -255,4 +229,57 @@ public class LecteurParticipantsTest {
                 .hasMessageContaining("[Fichier]");
     }
 
+    @ParameterizedTest
+    @MethodSource("fournirPathValidesBOMaETb")
+    void lirePath_Format_a_b_bom_valides_RenvoieResultatLectureValide(Path pPath, Charset pEncodage, String pDelimiter, int pNbreLignesBrut) throws IOException {
+        // Arrange
+        List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1", "MOCKNOM2", "MOCKNOM3");
+        // Act : on récupère le ResultatLecture retourné par lirePath
+        ResultatLecture resultat = new LecteurParticipants().lirePath(pPath);
+        // Assert :
+        assertAll(
+                () -> assertThat(resultat.encodage()).isEqualTo(pEncodage),
+                () -> assertThat(resultat.listeParticipants())
+                        .extracting(Participant::nom)
+                        .containsExactlyElementsOf(listeParticipantsNomAttendus),
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(pNbreLignesBrut),
+                () -> assertThat(resultat.delimiter()).isEqualTo(pDelimiter)
+        );
+    }
+    private static Stream<Arguments> fournirPathValidesBOMaETb() {
+        return Stream.of(
+                Arguments.of(FORMAT_A_VALIDE, StandardCharsets.UTF_8, ";", 3),
+                Arguments.of(FORMAT_A_VALIDE_AVEC_TABULATION, StandardCharsets.UTF_8, "\t", 3),
+                Arguments.of(FORMAT_B_VALIDE, Charset.forName("Windows-1252"), "\t", 3),
+                Arguments.of(FORMAT_B_ENTETES_REPETEES, Charset.forName("Windows-1252"), "\t", 9)
+        );
+    }
+
+    @Test
+    void lirePath_Format_inconnu_virgule_RenvoieLevelOfIllegalArgumentException() {
+        // Arrange
+        Path path = FORMAT_INCONNU_VIRGULE;
+        // Act & Assert :
+        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path))
+                .isExactlyInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[Fichier]");
+    }
+
+    @Test
+    void lirePath_Format_a_valide_entetes_repetees_avec_renvoieResultatLectureValide() throws IOException {
+        // Arrange :
+        Path path = FORMAT_A_VALIDE_AVEC_ENTETES_REPETEES;
+        List<String> listeParticipantsNomAttendus = List.of("MOCKNOM1",
+                "MOCKNOM2", "MOCKNOM3");
+        int nombreLignesAttendues = 6;
+        // Act :
+        ResultatLecture resultat = new LecteurParticipants().lirePath(path);
+        // Assert :
+        assertAll(
+                () -> assertThat(resultat.lignesTotalesFichierBrut()).isEqualTo(nombreLignesAttendues),
+                () -> assertThat(resultat.listeParticipants())
+                        .extracting(Participant::nom).asList()
+                        .containsExactlyElementsOf(listeParticipantsNomAttendus)
+        );
+    }
 }

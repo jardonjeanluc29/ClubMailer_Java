@@ -8,7 +8,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class SexeTest {
+public class VerificationSexeTest {
 
     // Version NON Paramétrée pour F
     @Test
