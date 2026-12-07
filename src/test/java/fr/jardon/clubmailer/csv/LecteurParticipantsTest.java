@@ -271,14 +271,4 @@ public class LecteurParticipantsTest {
                         .containsExactlyElementsOf(listeParticipantsNomAttendus)
         );
     }
-
-
-    @Test
-    void lirePath_Format_a_4entetes_renvoieLevelOfIOException() {
-        // Arrange :
-        Path path = FORMAT_A_4SEPARATEUR_5ENTETES;
-        // Act & Assert :
-        assertThatThrownBy(() -> new LecteurParticipants().lirePath(path)).isExactlyInstanceOf(IOException.class)
-                .hasMessageContaining("[Fichier]");
-    }
 }

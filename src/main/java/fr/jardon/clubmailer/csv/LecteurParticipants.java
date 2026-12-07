@@ -52,13 +52,13 @@ public class LecteurParticipants {
                 throw new IllegalArgumentException("[Fichier] Impossible de lire le fichier : fichier vide");
             }
             String[] pointvirgule = premiereLigne.split(";");
-            int nomDeColonnesMinimum = 4;
+            int nombreColonnesAuDessusDe = 4;
 
-            if (pointvirgule.length > nomDeColonnesMinimum) {
+            if (pointvirgule.length > nombreColonnesAuDessusDe) {
                 return ";";
             }
             String[] tabulation = premiereLigne.split("\t");
-            if (tabulation.length > nomDeColonnesMinimum) {
+            if (tabulation.length > nombreColonnesAuDessusDe) {
                 return "\t";
             }
             throw new IllegalArgumentException("[Fichier]Délimiteur inconnu.");
