@@ -1,0 +1,35 @@
+# Fichier : .github/workflows/ci.yml
+name: CI ClubMailer (Spring Boot)
+
+# Déclencheurs : à chaque push sur main, et à chaque demande de fusion vers main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# Droits minimaux : le workflow peut seulement lire le dépôt
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Machine virtuelle Linux (les commandes y tournent sous bash)
+    runs-on: ubuntu-latest
+
+    steps:
+      # Étape 1 : Récuperer le code source sur le runner
+      - name: Récupération du code source
+        uses: actions/checkout@v7
+
+      # Étape 2 : Installer le JDK-25
+      - name: Installation du JDK-25
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      # Étape 3 :
+      - name: compilation, jar et tests (./mvnw verify)
+        run: ./mvnw -B verify
+
