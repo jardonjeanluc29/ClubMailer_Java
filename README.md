@@ -1,7 +1,8 @@
 # ClubMailer
 
-[![CI ClubMailer (.NET)](https://github.com/jardonjeanluc29/ClubMailer_Java/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/jardonjeanluc29/ClubMailer_Java/actions/workflows/ci.yml)
-[![CI ClubMailer GitLab](https://gitlab.com/jardon.jeanluc29/ClubMailer_Java/badges/main/pipeline.svg)](https://gitlab.com/jardon.jeanluc29/ClubMailer_Java/-/commits/main)
+[![CI ClubMailer (Spring Boot)](https://github.com/jardonjeanluc29/ClubMailer_Java/actions/workflows/ci.yml/badge.svg)](https://github.com/jardonjeanluc29/ClubMailer_Java/actions/workflows/ci.yml)
+
+[![pipeline status](https://gitlab.com/jardon.jeanluc29/clubmail_java/badges/main/pipeline.svg)](https://gitlab.com/jardon.jeanluc29/clubmail_java/-/commits/main)
 
 ## Description
 Version Java de mon Application de mailing pour association sportive, destinée aux événements sportifs : confirmation d'inscription, rappel d'inscription, règlement et déroulement des compétitions.
