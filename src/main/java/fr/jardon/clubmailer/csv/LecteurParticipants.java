@@ -17,6 +17,7 @@ import java.util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 public class LecteurParticipants {
+    private static final int nombreColonnesAuDessusDe = 4;
 
     private BufferedReader lecteurBuilder(Path pPath, Charset pEncodage) throws IOException {
         try {
@@ -52,7 +53,6 @@ public class LecteurParticipants {
                 throw new IllegalArgumentException("[Fichier] Impossible de lire le fichier : fichier vide");
             }
             String[] pointvirgule = premiereLigne.split(";");
-            int nombreColonnesAuDessusDe = 4;
 
             if (pointvirgule.length > nombreColonnesAuDessusDe) {
                 return ";";
