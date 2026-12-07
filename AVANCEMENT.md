@@ -121,6 +121,12 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 - **07/12/2026 — Reprise (« vérifie et reprends »).** `.\mvnw.cmd -q clean verify` code 0, **73 tests** (lancé par Claude ; un doublon a été retiré par `5058901`). Branche `module3` au commit `5058901`, alignée sur `origin/module3` ; `origin/main` et `cicd/main` sur `51dc537`. Non commités : `AVANCEMENT.md` ; `procedure.txt` (non suivi, à ne pas ajouter). Aucune variable `CLUBMAILER_*` ni `SPRING_*` ; application non lancée. RGPD : comptes et `Users\` hors `AVANCEMENT.md` / `CLAUDE.md` : 0 ; un seul auteur ; 15 `.csv` suivis (fixtures) ; seules adresses hors `@example.com` : 10 lignes de `VerificationEmailTest.java` (domaines inventés). **Faux vert constaté** : `FORMAT_A_4ENTETES` (`LectureFichierTest.java`, ligne 31) désigne `format_a_4enetes.csv`, qui n'existe pas ; le test `lirePath_Format_a_4entetes_…` passe sur « fichier introuvable ». La vraie fixture `format_a_4entetes.csv` (5 colonnes) est acceptée par `lirePath` (3 participants, essai de Claude dans le dossier temporaire), ce qui est le comportement voulu. Réglé : `COLONNE_MVP` (`f8833d6`) ; fixture `format_inconnu_virgule.csv` commitée par Jean-Luc (`be5b9bc`, close). Restent : seuil de `detecterSeparateur` en constante ; frontière 4 / 5 colonnes ; test doublon `…entetes_repetees_avec_renvoie…` ; test paramétré du séparateur inclus dans celui des formats A / B ; `exemple.com` → `example.com`. **Prochain : 9.2a, corriger le test de frontière (5 colonnes accepté), puis 9.2b (4 colonnes refusé).**
 
+- **07/12/2026 — 9.2a réglée (« corrige le code directement »).** Claude a corrigé le chemin de `FORMAT_A_4SEPARATEUR_5ENTETES` (fixture renommée par Jean-Luc en `format_a_4separateurs_5entetes.csv`), ajouté `detecterSeparateur_cinqColonnes_…` dans `DetecterSeparateurTest.java` et retiré de `LecteurParticipantsTest.java` le test en faux vert et un test inachevé. `.\mvnw.cmd -q clean verify` code 0, 73 tests. Part du code (mode « corrige ») : 7 lignes de test et 1 ligne de constante écrites par Claude. À revoir : la variable `nombreSeparateurMinimum` compte en réalité des colonnes. Non commité. **Prochain : 9.2b, cas refusé à 4 colonnes.**
+
+- **07/12/2026 — 9.2b terminée (« suite »).** Jean-Luc a écrit la fixture `format_a_3separateurs_4entetes.csv`, sa constante et le test du refus à 4 colonnes, et renommé la variable en `nombreColonnesAuDessusDe` (réglé). `.\mvnw.cmd -q clean verify` code 0, **74 tests**. Frontière 4 / 5 colonnes couverte. Conseillé : vérifier le message `Délimiteur inconnu` plutôt que `[Fichier]`. **Prochain : commit (Jean-Luc), puis 9.2c (seuil en constante `static final`, deux tests redondants).**
+
+- **07/12/2026 — Module 3 terminé.** `.\mvnw.cmd -q clean verify` code 0, 74 tests, sur `62b469f` (aligné sur `origin/module3`). Constante `NOMBRE_COLONNES_AU_DESSUS_DE` réglée. RGPD (fichiers suivis) : aucune information de compte ; aucune adresse hors `@example.com` hormis les domaines inventés de `VerificationEmailTest.java`. Reportés, facultatifs : `exemple.com` → `example.com` ; message `Délimiteur inconnu` dans le test des 4 colonnes ; `afficherContenuFichierBrut` (Module 5). Part du code : 885 lignes `.java` ; part de Claude non recalculée précisément. **Prochain : ouverture du Module 4 (Collections et Streams).**
+
 ## Plan en cours
 
 **Module 3 — Lire l'export CSV, avec les tests dès le départ** (ouvert le 01/12/2026, mode « guide »)
@@ -134,7 +140,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - ✅ Étape 6 : détection du séparateur, format inconnu refusé (terminée le 06/12/2026, `detecterSeparateur(Path, Charset)`, 3 tests ; reste : constante pour le seuil, test de la frontière 4 / 5 colonnes)
 - ▶️ Étape 7 : détection de l'encodage (UTF-8 strict, puis Windows-1252), format B (codée par Jean-Luc le 06/12/2026, `verify` code 0 le 07/12/2026, 51 tests ; reste : relecture BOM, format B de bout en bout, noms de tests)
 - ✅ Étape 8 : `@Email` et le domaine sans point (terminée le 07/12/2026)
-- ▶️ Étape 9 : fin de module (`verify`, vérification RGPD, question, commits) ; 9.2a test de frontière à corriger
+- ✅ Étape 9 : fin de module (terminée le 07/12/2026)
 - **Décision 02/12/2026 (Jean-Luc), révisée le même jour** : d'abord « pas de date de naissance » ; puis Jean-Luc a ajouté le composant `dateDeNaissance` (String) à `Participant`, placé dans l'ordre des colonnes du format A (11 composants). Constaté à la relecture de 10:50. À reprendre : type `String` (pas de contrôle de format), à revoir au Module 9 (entités). La fixture `format_a_valide.csv` garde ses 11 colonnes.
 
 **Module 2 — Modéliser un participant** (ouvert et terminé le 30/11/2026, mode « guide »)
@@ -219,7 +225,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - [x] Module 0 — Installation et premier projet Spring Boot (29/11/2026)
 - [x] Module 1 — Java moderne (17 → 25) pour quelqu'un qui connaît Java 8 (29/11/2026)
 - [x] Module 2 — Modéliser un participant (record, Bean Validation) (30/11/2026)
-- [ ] Module 3 — Lire le vrai export CSV, avec les tests dès le départ
+- [x] Module 3 — Lire le vrai export CSV, avec les tests dès le départ (07/12/2026)
 - [ ] Module 4 — Collections et Streams
 - [ ] Module 5 — Exceptions et journalisation
 - [ ] Module 6 — Intégration continue GitHub Actions ET GitLab CI
@@ -235,7 +241,13 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - [ ] Module 16 — Livraison (CD) et observabilité (Actuator)
 - [ ] Module 17 (optionnel) — IA dans l'application (Spring AI)
 
+## Quiz de fin de module
+
+- Module 3 : pas encore créé ; Jean-Luc le fera plus tard (07/12/2026). Le créer quand il le demande, sans relancer aujourd'hui.
+
 ## Décisions techniques prises (à ne pas redécider)
+
+- **07/12/2026 — Tests en double gardés dans `LecteurParticipantsTest.java`** (choix de Jean-Luc, pour l'intérêt didactique). Revu au : Module 15.
 
 - **27/11/2026 — Pourquoi ce projet** : clone Java / Spring Boot de ClubMailer, pour couvrir les critères des offres Java de la zone (Spring Boot, Spring Data, Spring Security, Spring Batch, Angular, GitLab CI, Docker, JUnit, PostgreSQL). Revu : jamais (raison d'être du projet).
 - **27/11/2026 — Forme de l'application** : API REST Spring Boot + base PostgreSQL + front Angular, et non une application console comme ClubMailer C#. Pourquoi : c'est la forme demandée par les offres « full stack Java / Angular ». Revu au : Module 8.
