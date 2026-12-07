@@ -19,7 +19,6 @@ public enum Colonnes {
 
     private final Boolean boolHeaderMvp;
     private final List<String> libelles;
-    static final List<Boolean> COLONNE_MVP = List.of(EPREUVE.boolHeaderMvp(), NOM.boolHeaderMvp(), PRENOM.boolHeaderMvp(), EMAIL.boolHeaderMvp(), LICENCE.boolHeaderMvp());
 
     Colonnes(Boolean pHeaderMvp, String... pLibelles) {
         this.boolHeaderMvp = pHeaderMvp;
