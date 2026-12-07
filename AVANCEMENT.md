@@ -129,6 +129,15 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 ## Plan en cours
 
+**Module 3 bis — Les tests actuels en CI (GitHub Actions et GitLab CI)** (ouvert le 07/12/2026, mode « guide »)
+
+- **Objectif final** : `main` poussé sur `cicd`, avec les deux pipelines verts qui affichent 51 tests, comme `.\mvnw.cmd verify` en local.
+- ▶️ Étape 1 : mesure de référence en local, nom du projet GitLab vérifié
+- ⬜ Étape 2 : `.github/workflows/ci.yml`
+- ⬜ Étape 3 : `.gitlab-ci.yml`
+- ⬜ Étape 4 : vérification RGPD, commit et `git push cicd main` (par Jean-Luc)
+- ⬜ Étape 5 : lecture des pipelines (casser un test exprès : facultatif), bilan
+
 **Module 3 — Lire l'export CSV, avec les tests dès le départ** (ouvert le 01/12/2026, mode « guide »)
 
 - **Objectif final** : un `LecteurParticipants` qui lit les formats A et B de l'export, refuse un format inconnu avec un message clair, couvert par des tests JUnit sur de faux CSV, avec `.\mvnw.cmd verify` vert.
@@ -226,6 +235,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 - [x] Module 1 — Java moderne (17 → 25) pour quelqu'un qui connaît Java 8 (29/11/2026)
 - [x] Module 2 — Modéliser un participant (record, Bean Validation) (30/11/2026)
 - [x] Module 3 — Lire le vrai export CSV, avec les tests dès le départ (07/12/2026)
+- [ ] Module 3 bis — Les tests actuels en CI (avance d'une partie du Module 6)
 - [ ] Module 4 — Collections et Streams
 - [ ] Module 5 — Exceptions et journalisation
 - [ ] Module 6 — Intégration continue GitHub Actions ET GitLab CI
@@ -247,6 +257,7 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 ## Décisions techniques prises (à ne pas redécider)
 
+- **07/12/2026 — CI minimale avancée en Module 3 bis** (demandé par Jean-Luc : avoir la CI avant de repasser sur C# ou TypeScript). Contenu : `ci.yml` et `.gitlab-ci.yml` qui lancent `./mvnw -B verify` sur `main`. Restent au Module 6 : cache Maven, rapports de tests en artefact, badges dans un `README.md`. Revu au : Module 6.
 - **07/12/2026 — Tests en double gardés dans `LecteurParticipantsTest.java`** (choix de Jean-Luc, pour l'intérêt didactique). Revu au : Module 15.
 
 - **27/11/2026 — Pourquoi ce projet** : clone Java / Spring Boot de ClubMailer, pour couvrir les critères des offres Java de la zone (Spring Boot, Spring Data, Spring Security, Spring Batch, Angular, GitLab CI, Docker, JUnit, PostgreSQL). Revu : jamais (raison d'être du projet).
