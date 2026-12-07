@@ -131,10 +131,10 @@ Ce fichier n'est **pas** le cadre pédagogique (ça, c'est le skill `tuteur-java
 
 **Module 3 bis — Les tests actuels en CI (GitHub Actions et GitLab CI)** (ouvert le 07/12/2026, mode « guide »)
 
-- **Objectif final** : `main` poussé sur `cicd`, avec les deux pipelines verts qui affichent 51 tests, comme `.\mvnw.cmd verify` en local.
-- ▶️ Étape 1 : mesure de référence en local, nom du projet GitLab vérifié
-- ⬜ Étape 2 : `.github/workflows/ci.yml`
-- ⬜ Étape 3 : `.gitlab-ci.yml`
+- **Objectif final** : `main` poussé sur `cicd`, avec les deux pipelines verts qui affichent 74 tests, comme `.\mvnw.cmd verify` en local.
+- ✅ Étape 1 : mesure de référence en local (74 tests, 0 échec, `verify` du 07/12/2026 à 08:58), projet GitLab `jardon.jeanluc29/clubmail_java` public avec `main`
+- ✅ Étape 2 : `.github/workflows/ci.yml` écrit par Jean-Luc (terminé le 07/12/2026 à 09:50, relu par Claude : 3 étapes checkout@v7, setup-java@v6 temurin '25', `./mvnw -B verify`)
+- ▶️ Étape 3 : `.gitlab-ci.yml`
 - ⬜ Étape 4 : vérification RGPD, commit et `git push cicd main` (par Jean-Luc)
 - ⬜ Étape 5 : lecture des pipelines (casser un test exprès : facultatif), bilan
 
