@@ -28,7 +28,7 @@ public class LectureFichierTest {
     static final Path FORMAT_A_VALIDE_AVEC_FAUX_DELIMITER_TIRET = Path.of("src", "test", "resources", "fixtures", "format_a_valide_faux_delimiteur_tiret.csv");
     static final Path FORMAT_VIDE = Path.of("src", "test", "resources", "fixtures", "format_vide.csv");
     static final Path FORMAT_ENCODAGE_INCONNU = Path.of("src", "test", "resources", "fixtures", "format_inconnu_encodage.csv");
-    static final Path FORMAT_A_4ENTETES = Path.of("src", "test", "resources", "fixtures", "format_a_4enetes.csv");
+    static final Path FORMAT_A_4SEPARATEUR_5ENTETES = Path.of("src", "test", "resources", "fixtures", "format_a_4enetes.csv");
 
 
     @Test

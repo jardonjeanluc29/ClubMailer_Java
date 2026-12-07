@@ -276,7 +276,7 @@ public class LecteurParticipantsTest {
     @Test
     void lirePath_Format_a_4entetes_renvoieLevelOfIOException() {
         // Arrange :
-        Path path = FORMAT_A_4ENTETES;
+        Path path = FORMAT_A_4SEPARATEUR_5ENTETES;
         // Act & Assert :
         assertThatThrownBy(() -> new LecteurParticipants().lirePath(path)).isExactlyInstanceOf(IOException.class)
                 .hasMessageContaining("[Fichier]");
